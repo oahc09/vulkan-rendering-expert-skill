@@ -64,8 +64,10 @@ VkCommandBuffer (executable)
 |---|---|
 | `vkQueueSubmit` | 传统 submit，支持 binary semaphore 和 fence。[SPEC] |
 | `vkQueueSubmit2` / `vkQueueSubmit2KHR` | Synchronization2 路径，支持 timeline semaphore、更清晰的 stage mask。[SPEC] |
-| `vkQueueWaitIdle` | 等待该 queue 所有工作完成。[SPEC] |
-| `vkDeviceWaitIdle` | 等待所有 queue 所有工作完成。[SPEC] |
+| `vkQueueWaitIdle` | 等待指定 queue 上接受 fence 的提交完成。[SPEC] |
+| `vkDeviceWaitIdle` | 对设备所有 queue 执行等效等待。[SPEC] |
+
+未使用 present fence 的 `vkQueuePresentKHR` 需要单独确认可回收的 presentation 资源。参见 [Swapchain 重建与退役](../02_surface_swapchain/swapchain_recreate.md) 和 [vkQueueWaitIdle](https://docs.vulkan.org/refpages/latest/refpages/source/vkQueueWaitIdle.html)。[SPEC]
 
 ### 相关扩展 / 版本
 

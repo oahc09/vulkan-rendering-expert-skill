@@ -289,7 +289,7 @@ WSI 仍使用 acquireSemaphore[slot] / renderCompleteSemaphore[imageIndex]（bin
 ### 销毁时机
 
 - 应用退出、swapchain recreate 时销毁 per-frame 资源。[ENGINE]
-- 必须先 `vkDeviceWaitIdle` 或 `vkWaitForFences` 所有 in-flight fence。[SPEC]
+- 先确认引用待销毁帧资源的提交已完成，例如等待覆盖这些提交的 fence。若资源还被 presentation 引用，单独确认对应 present 已满足回收条件。参见 [Swapchain 重建与退役](../02_surface_swapchain/swapchain_recreate.md)。[SPEC]
 - Swapchain recreate 时保留仍有效的 fence / semaphore / command pool，仅重建 swapchain-size 资源。[ENGINE]
 
 ### in-flight 风险
@@ -305,7 +305,7 @@ WSI 仍使用 acquireSemaphore[slot] / renderCompleteSemaphore[imageIndex]（bin
 ### CPU-GPU 同步
 
 - Fence 是 CPU 等待 GPU 的标准方式，每帧 submit 配一个 per-frame fence，CPU 在下一轮 slot 复用前 wait。[SPEC]
-- `vkDeviceWaitIdle` 是最保守的等待方式，仅用于 swapchain recreate / shutdown，不用于每帧。[SPEC]
+- `vkDeviceWaitIdle` 可用于 recreate / shutdown 时等待设备提交完成，每帧应缩小到实际复用的资源范围。无 present fence 的 present 仍需单独跟踪。[SPEC][ENGINE]
 - Timeline semaphore 替代方案：单 timeline semaphore + 单调 value 即可表达"等待第 N 帧"语义，无需 fence 数组。[SPEC]
 
 ### GPU-GPU 同步

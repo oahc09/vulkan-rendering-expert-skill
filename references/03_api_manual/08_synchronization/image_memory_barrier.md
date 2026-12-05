@@ -253,10 +253,10 @@ Vulkan 1.4 对 Image Memory Barrier 的主要变更：
 
 ### Dynamic Rendering Local Read
 
-1.4 将 local read promote 为 mandatory feature（保证被支持，仍需启用 `VkPhysicalDeviceVulkan14Features.dynamicRenderingLocalRead`）。input attachment 的 layout transition **不会自动处理**，应用必须显式录制 image memory barrier：[SPEC]
+1.4 将 local read promote 为 mandatory feature（保证被支持，仍需启用 `VkPhysicalDeviceVulkan14Features.dynamicRenderingLocalRead`）。Dynamic rendering 不执行自动布局转换。若实际布局需要改变，在 rendering 实例外录制转换：[SPEC]
 
-- attachment image使用合法的VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ_KHR或VK_IMAGE_LAYOUT_GENERAL；需要改变layout时显式transition，并单独满足访问同步；
-- 在 input-reading draw 与 attachment-writing draw 之间通过 by-region pipeline barrier 建立可见性（`vkCmdPipelineBarrier2` + `VkDependencyInfo`，`dependencyFlags` 含 `VK_DEPENDENCY_BY_REGION_BIT`）；
+- rendering 内对当前附件使用 image barrier 时，实际布局须为 `VK_IMAGE_LAYOUT_RENDERING_LOCAL_READ` 或 `VK_IMAGE_LAYOUT_GENERAL`。barrier 的旧、新布局相同，源、目标队列族索引相同，实际布局保持原值。
+- 颜色写后读按 attachment-writing draw → by-region barrier → input-reading draw 排列。stage/access 和完整前提见 [Dynamic Rendering Local Read](../07_rendering/dynamic_rendering.md)。
 - depth/stencil aspect 与 MSAA attachment 的 local read 受 `VkPhysicalDeviceVulkan14Properties.dynamicRenderingLocalReadDepthStencilAttachments` / `dynamicRenderingLocalReadMultisampledAttachments` 两个独立字段限制，需运行时查询（不存在独立的 `VkPhysicalDeviceDynamicRenderingLocalReadPropertiesKHR` 结构）。
 
 ### Host Image Copy 交互
