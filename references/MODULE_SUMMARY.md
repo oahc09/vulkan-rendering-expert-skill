@@ -1,6 +1,6 @@
 # Module Summary
 
-清单覆盖 197 份参考 Markdown，其中 195 份属于以下八个模块，另有根级 `README.md` 和本页。运行时还包含 `SKILL.md`、`LICENSE` 和 `README_EN.md`，合计 200 文件。
+清单覆盖 197 份参考 Markdown，其中 195 份属于以下八个模块，另有根级 `README.md` 和本页。运行时还包含[技能入口](../SKILL.md)、[许可证](../LICENSE)和[英文说明](../README_EN.md)，合计 200 文件。
 
 - `00_expert_entry`: 11 files
 - `01_source_map_and_api_manual_strategy`: 8 files
