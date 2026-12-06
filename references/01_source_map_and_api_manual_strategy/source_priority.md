@@ -2,6 +2,7 @@
 
 Vulkan Skill 的内容不能只靠模型记忆。所有细节应尽量从可信来源获取，并按优先级处理。
 
+<a id="source-priority-official-facts"></a>
 ## P0：官方事实源
 
 用于确认 API 规则、结构体字段、flag、扩展、对象生命周期、同步规则、VUID。

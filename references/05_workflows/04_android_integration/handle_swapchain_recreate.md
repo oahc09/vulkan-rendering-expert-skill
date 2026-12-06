@@ -156,6 +156,7 @@ recreate 前必须确保旧资源不再被 GPU 使用：
 
 ---
 
+<a id="verify-swapchain-recreate"></a>
 ## 10. 验证方式
 
 - [ ] 横竖屏切换多次不 crash。

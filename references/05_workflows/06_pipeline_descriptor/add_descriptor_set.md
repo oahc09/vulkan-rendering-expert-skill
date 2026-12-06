@@ -148,6 +148,7 @@ Shader Reflection (set/bindings)
 
 ---
 
+<a id="verify-descriptor-set"></a>
 ## 10. 验证方式
 
 - [ ] Validation Layer clean：无 `VUID-VkDescriptorSetLayoutCreateInfo-*`、`VUID-VkDescriptorPoolCreateInfo-*`、`VUID-vkUpdateDescriptorSets-*`、`VUID-vkCmdBindDescriptorSets-*` 错误 [TOOL]。

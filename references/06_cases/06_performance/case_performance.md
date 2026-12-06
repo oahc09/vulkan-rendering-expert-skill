@@ -4,6 +4,7 @@
 
 ---
 
+<a id="case-barrier-overuse-gpu-stall"></a>
 ## Case: Barrier Overuse GPU Stall
 
 ### 0. Metadata
@@ -191,6 +192,7 @@ Barrier 不是越多越好。每多一个 barrier，都是在 GPU pipeline 上�
 
 ---
 
+<a id="case-descriptor-update-cpu-overhead"></a>
 ## Case: Descriptor Update CPU Overhead
 
 ### 0. Metadata
@@ -388,6 +390,7 @@ Per-frame 变化的贴图：使用 texture array 或 bindless。
 
 ---
 
+<a id="case-fullscreen-pass-bandwidth-high"></a>
 ## Case: Fullscreen Pass Bandwidth High
 
 ### 0. Metadata
@@ -579,6 +582,7 @@ pass 数量
 
 ---
 
+<a id="case-mobile-tile-resolve-high"></a>
 ## Case: Mobile Tile Resolve High
 
 ### 0. Metadata
@@ -774,6 +778,7 @@ MSAA resolve 是否发生在 tile 内？
 
 ---
 
+<a id="case-pipeline-creation-stutter"></a>
 ## Case: Pipeline Creation Stutter
 
 ### 0. Metadata
@@ -969,6 +974,7 @@ Pipeline cache：必须持久化、随包发布、版本化失效。
 ---
 
 <a id="gpu-driven-fair-baseline"></a>
+<a id="case-gpu-driven-fair-baseline"></a>
 ## Case: GPU-driven变慢不等于实现无价值
 
 ### 0. Metadata

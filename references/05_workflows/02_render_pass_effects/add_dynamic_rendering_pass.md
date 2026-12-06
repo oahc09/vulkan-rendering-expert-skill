@@ -136,6 +136,7 @@ Per-frame command recording:
 
 ---
 
+<a id="dynamic-rendering-sync-workflow"></a>
 ## 7. 同步与 Layout 设计
 
 | Producer | Resource | Barrier / Layout | Consumer |

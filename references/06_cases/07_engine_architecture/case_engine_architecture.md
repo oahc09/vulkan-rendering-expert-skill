@@ -4,6 +4,7 @@
 
 ---
 
+<a id="case-per-frame-resource-design"></a>
 ## Case: Per Frame Resource Design
 
 ### 0. Metadata
@@ -201,6 +202,7 @@ Command buffer 的 reset 和录制必须在 fence wait 之后。
 
 ---
 
+<a id="case-pipeline-cache-strategy"></a>
 ## Case: Pipeline Cache Strategy
 
 ### 0. Metadata
@@ -403,6 +405,7 @@ Cache 如何监控？（命中率、新 variant、创建耗时）
 
 ---
 
+<a id="case-render-graph-resource-lifetime"></a>
 ## Case: Render Graph Resource Lifetime
 
 ### 0. Metadata
@@ -598,6 +601,7 @@ Multi-consumer 资源的销毁点由最后一个 consumer 决定，不是第一�
 
 ---
 
+<a id="case-swapchain-dependent-resource-group"></a>
 ## Case: Swapchain Dependent Resource Group
 
 ### 0. Metadata
@@ -800,6 +804,7 @@ Swapchain extent 变化
 
 ---
 
+<a id="case-bindless-migration-judgment"></a>
 ## Case: Bindless Migration Judgment
 
 ### 0. Metadata
@@ -993,6 +998,7 @@ Bindless 迁移的判据是"规模 × 覆盖率 × 团队纪律"三者同时满�
 
 ---
 
+<a id="case-rendergraph-adoption-inflection"></a>
 ## Case: RenderGraph Adoption Inflection
 
 ### 0. Metadata
@@ -1193,6 +1199,7 @@ RenderGraph 解决的是"规模化的同步正确性与显存峰值"，规模不
 
 ---
 
+<a id="case-resource-lifetime-split"></a>
 ## Case: Resource Lifetime Split
 
 ### 0. Metadata
@@ -1387,6 +1394,7 @@ mesh / 贴图            常驻        Persistent            （正确，但与 
 
 ---
 
+<a id="case-async-compute-backlash"></a>
 ## Case: Async Compute Backlash
 
 ### 0. Metadata
@@ -1583,6 +1591,7 @@ async compute 不是默认优化，是条件优化；收益被物理封顶，成
 ---
 
 <a id="mobile-sdk-framework-contracts"></a>
+<a id="case-mobile-sdk-and-framework-upgrade-contracts"></a>
 ## Case: Mobile SDK and Framework Upgrade Contracts
 
 ### 0. Metadata
@@ -1651,6 +1660,7 @@ async compute 不是默认优化，是条件优化；收益被物理封顶，成
 [移动端神经路径](../../05_workflows/02_render_pass_effects/mobile_neural_graphics.md#neural-fallback-decisions)；按实际项目再选择相关帧资源与呈现回归。
 
 <a id="shader-streaming-generation"></a>
+<a id="case-shader-streaming-generation"></a>
 ## Case: 热更新与流式取消迟到污染新场景
 
 ### 0. Metadata

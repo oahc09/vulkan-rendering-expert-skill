@@ -4,6 +4,7 @@
 
 ---
 
+<a id="case-compute-dispatch-zero"></a>
 ## Case: Compute Dispatch Zero
 
 ### 0. Metadata
@@ -190,6 +191,7 @@ groupCount = ceil(workSize / localSize)
 
 ---
 
+<a id="case-compute-output-overwritten"></a>
 ## Case: Compute Output Overwritten
 
 ### 0. Metadata
@@ -409,6 +411,7 @@ Compute 输出被覆盖的本质是“看起来提交顺序正确，但 GPU 执�
 
 ---
 
+<a id="case-storage-buffer-not-visible"></a>
 ## Case: Storage Buffer Not Visible
 
 ### 0. Metadata
@@ -667,6 +670,7 @@ Storage buffer 的“可见性”分两层：
 
 ---
 
+<a id="case-storage-image-layout-wrong"></a>
 ## Case: Storage Image Layout Wrong
 
 ### 0. Metadata

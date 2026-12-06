@@ -4,6 +4,7 @@
 
 ---
 
+<a id="case-descriptor-binding-mismatch"></a>
 ## Case: Descriptor Binding Mismatch
 
 ### 0. Metadata
@@ -190,6 +191,7 @@ Shader set/binding
 
 ---
 
+<a id="case-descriptor-references-old-image-after-resize"></a>
 ## Case: Descriptor References Old Image After Resize
 
 ### 0. Metadata
@@ -379,6 +381,7 @@ swapchain
 
 ---
 
+<a id="case-pipeline-layout-mismatch"></a>
 ## Case: Pipeline Layout Mismatch
 
 ### 0. Metadata
@@ -574,6 +577,7 @@ Shader set/binding
 
 ---
 
+<a id="case-uniform-alignment-error"></a>
 ## Case: Uniform Alignment Error
 
 ### 0. Metadata
@@ -788,6 +792,7 @@ CPU struct layout (std140/std430)
 ---
 
 
+<a id="case-descriptor-heap-slot-stride"></a>
 ## Case: Descriptor Heap Slot Stride 与写入大小混淆
 
 ### 0. Metadata

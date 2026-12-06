@@ -4,6 +4,7 @@
 
 ---
 
+<a id="case-android-rotation-uses-old-swapchain-imageview"></a>
 ## Case: Android Rotation Uses Old Swapchain ImageView
 
 ### 0. Metadata
@@ -185,6 +186,7 @@ Swapchain recreate 不是只重建 `VkSwapchainKHR`。
 
 ---
 
+<a id="case-extent-zero-swapchain-create"></a>
 ## Case: Extent Zero Swapchain Create
 
 ### 0. Metadata
@@ -364,6 +366,7 @@ currentExtent == {0xFFFFFFFF, 0xFFFFFFFF} → 需要自行选择 extent
 
 ---
 
+<a id="case-pause-resume-black-screen"></a>
 ## Case: Pause Resume Black Screen
 
 ### 0. Metadata
@@ -559,6 +562,7 @@ resume: 获取新 surface → 重建 swapchain → 重建依赖资源 → 重置
 
 ---
 
+<a id="case-surface-destroyed-but-render-thread-still-presents"></a>
 ## Case: Surface Destroyed But Render Thread Still Presents
 
 ### 0. Metadata
@@ -736,6 +740,7 @@ Surface / ANativeWindow 生命周期和 render thread 状态机是同等重要�
 
 
 <a id="multi-output-generation-case"></a>
+<a id="case-preview-closure-invalidates-another-output"></a>
 ## Case: Preview Closure Invalidates Another Output（设计案例，非真机事故报告）
 
 ### 现象与输入

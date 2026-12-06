@@ -4,6 +4,7 @@
 
 ---
 
+<a id="case-black-screen-caused-by-depth-test-or-cull-mode"></a>
 ## Case: Black Screen Caused by Depth Test or Cull Mode
 
 ### 0. Metadata
@@ -189,6 +190,7 @@ depth clear value  vs  compare op
 
 ---
 
+<a id="case-black-screen-caused-by-missing-image-layout-transition"></a>
 ## Case: Black Screen Caused by Missing Image Layout Transition
 
 ### 0. Metadata
@@ -381,6 +383,7 @@ barrier subresource range
 
 ---
 
+<a id="case-black-screen-caused-by-missing-queue-submit"></a>
 ## Case: Black Screen Caused by Missing Queue Submit
 
 ### 0. Metadata
@@ -563,6 +566,7 @@ acquire image
 
 ---
 
+<a id="case-black-screen-caused-by-wrong-viewport-or-scissor"></a>
 ## Case: Black Screen Caused by Wrong Viewport or Scissor
 
 ### 0. Metadata
@@ -746,6 +750,7 @@ resize 后是否更新
 
 
 <a id="android-alpha-color-case"></a>
+<a id="case-transparent-edge-darkening"></a>
 ## Case: Transparent Edge Darkening（设计诊断案例，非真机结果）
 
 半透明红边不是“黑屏=曝光不足”：输入线性RGB=(1,0,0), alpha=0.5，premultiplied存储为(0.5,0,0)。若shader再乘alpha变为(0.25,0,0)，在黑背景source-over只剩一半预期红值。先固定输入/工作/输出空间，复核是否重复premultiply、blend factors、supportedCompositeAlpha与宿主实际透明链，再查编码/颜色元数据。不能用OPAQUE或加曝光掩盖根因。
