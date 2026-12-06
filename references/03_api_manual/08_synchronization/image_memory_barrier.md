@@ -99,6 +99,7 @@ Image 生产阶段（如 COLOR_ATTACHMENT_OUTPUT + COLOR_ATTACHMENT_WRITE）
 
 - [ ] 先判断布局值是否被忽略；否则 oldLayout 是否匹配覆盖范围的实际状态或合法选择 UNDEFINED discard？
 - [ ] `newLayout` 是否符合 consumer 的使用方式？
+- [ ] 对 1.4.370 的 `SHADER_READ_ONLY_OPTIMAL` 转换，分别核对被覆盖的 color／depth 和 stencil usage。若覆盖使用独立 usage 的 stencil aspect，该 usage 须含 sampled 或 input attachment；范围同时覆盖其他 aspect 时也核对普通 image usage。按目标版本核查旧／新 VUID 01211 和 12565。[SPEC]
 - [ ] `subresourceRange` 是否覆盖目标 mip/array/aspect？
 - [ ] 是否需要 queue family ownership transfer？
 

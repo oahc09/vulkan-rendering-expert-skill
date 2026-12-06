@@ -108,6 +108,7 @@ vkEnumeratePhysicalDevices
 - [ ] 是否查询了 physical device features 与 extensions？
 - [ ] Queue family 是否能满足 graphics/compute/transfer/present 需求？
 - [ ] 是否启用了所有后续需要的 features 与 extensions？
+- [ ] Device 扩展的依赖是否满足目标版本的 core／扩展分支？要求的 instance 扩展必须已在枚举该 physical device 的 instance 上启用，device extension 列表只负责 device 侧依赖。1.4.370 可按 VUID-vkCreateDevice-ppEnabledExtensionNames-12569 核对。[SPEC]
 - [ ] `pEnabledFeatures` 与 `pNext` 链上的 feature 结构是否一致？
 
 ### 使用阶段

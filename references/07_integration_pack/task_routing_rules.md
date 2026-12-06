@@ -353,7 +353,7 @@
 ## Android系统渲染主题（仍属既有主类型）
 
 只在多实例、媒体输入或颜色/透明合成意图命中时使用上表新锚点；不改变固定启动三项、模型/宿主配置或原触发词。Android/API/debug/workflow/architecture按原类型输出；真实仓库仍叠加Evidence/Architecture Map与修改影响面。
-先读一个权威合同，再按待解决问题定向补workflow；不要为非媒体问题预加载全部AHB/HDR章节。对每次实际读取保存path/anchor/hash与provider usage，新SYS题单独计量，不并入原12题30% token指标。
+先读一个权威合同，再按待解决问题定向补 workflow。非媒体问题按需读取 AHB/HDR；复验记录实际读取和 provider usage，历史基线独立保留。
 设计案例按需查 `../06_cases/04_swapchain_android/case_swapchain_android.md#multi-output-generation-case`、`../06_cases/03_sync_layout/case_sync_layout.md#android-media-early-return`、`../06_cases/01_black_screen/case_black_screen.md#android-alpha-color-case`，不能把设计案例当事故复现或Live答案。
 
 <a id="engine-scale-topics"></a>
@@ -361,13 +361,13 @@
 
 仍按原 API/debug/performance/implementation/architecture 主类型，只命中加载上表对应锚点。先读一个权威合同，再按缺口补 workflow；真实项目叠加 Evidence Map、Architecture Map 与回归影响面，不把此主题变成全库启动包。C1/C2/C3/C4/C5 的 shader、pipeline、streaming、GPU-driven、LOD/Hi-Z/particles/multi-view 同属本版本，不把 GPU-driven 延后。
 
-ENG13 新24题按 primary/contrast 成对输入评估，实际 path/anchor/hash/read trace/provider usage 单列；旧40题不变，原12题 v1.0.8 token分母与30%目标不被新题稀释。Source/build/HostShaderUnit/Static/Snapshot/Live/VulkanIntegration/MobileScale 分层报告，未运行保留 BLOCKED，不以关键词或软件GPU代替真实模型/移动设备验收。
+按实际输入、读取和证据层报告。真实模型与移动设备结果分别以各自执行证据结算。
 
 <a id="hybrid-quality-topics"></a>
 ## 移动混合光照与时域画质（VIS14）
 
 仍按既有 API/debug/performance/implementation/architecture 主类型，只按命中症状读一个权威合同，再补缺口。真实项目叠加 Evidence/Architecture Map、R1–R5、影响面及适用 G1–G6；本专题不加入强制启动集合。
-旧64题 prompt bytes 冻结，VIS14-01..20 独立计分，总84；原12题 v1.0.8 provider input-token 分母不变，无新增30%目标。Static/Snapshot/Host Unit/Shader Unit/Vulkan Integration/Live/Android Device/Visual Quality 独立报告；未运行不继承旧 SHA PASS。
+用当前候选的实际证据分别结算读取、画质、设备和执行层。
 
 
 <a id="transparency-gaussian-topics"></a>
@@ -375,12 +375,12 @@ ENG13 新24题按 primary/contrast 成对输入评估，实际 path/anchor/hash/
 
 仍按既有主类型/触发/宿主与模型规则；只读取命中权威锚点，不加入最小启动。优先合成或数据合同，再按缺口补能力、同步、效果或覆盖预算。真实项目仍先 Evidence/Architecture Map，保持影响面、R1–R5 和适用 G1–G6。
 
-旧84题与原12题token基线不变；TRAN15-01..20成对条件独立登记/计分，实际总数和运行状态以tests registry为准，不把计划104题当执行结果。逐任务记录相对最终v1.0.14的path/anchor/hash/读取量；文件净增0不等于token零增长。Static/host_unit/shader_unit/vulkan_integration/Live/Host/mobile_visual/mobile_performance/Package各自报告；缺设备/模型不继承历史PASS。
+按任务记录实际读取量与 provider usage，并分别结算设备、画质和性能。
 
 <a id="simulation-dynamic-geometry-topics"></a>
 ## GPU 仿真与动态几何（SIM16）
 
-沿用既有主类型、硬规则与最小启动集合。只命中加载上表一个合同，再按缺口补充；不把仿真文档整组预加载。旧104题与原12题token基线冻结，SIM16-01..16成对条件单列；新总数120是registry规模，不是已执行Live结果。数值Host、Shader、Vulkan、Live/Host、移动持续质量各自报告。Skill v1.0.15已合并不代表配套tests证据已发布，也不代表水面透明集成已验收。
+沿用既有主类型、硬规则与最小启动集合。只命中加载上表一个合同，再按缺口补充；不把仿真文档整组预加载。分别核对数值 Host、Shader、Vulkan、Live、实际宿主和移动持续质量。
 
 
 <a id="vulkan-coverage-topics"></a>
@@ -388,7 +388,7 @@ ENG13 新24题按 primary/contrast 成对输入评估，实际 path/anchor/hash/
 
 仍按原 API/debug/performance/implementation/architecture 主类型，不增加默认加载文件。具体版本、稀有能力、平台、Video、完整RT/SBT、cooperative/tensor等命中时，仅查 [18域索引](../03_api_manual/api_index.md#vulkan-domain-map)，读取一个对应合同，再按剩余缺口补载官方来源。不要将整份Registry/所有领域作为启动上下文；也不能因省token跳过19硬规则、错误分支或feature/生命周期条件。实现/真实项目仍叠加原Evidence/Architecture Map、R1–R5与适用G1–G6。
 
-全域完成声明以 [K/B/P边界](README.md#vulkan-coverage-scope) 为准。当前稳定域语义审计仍有缺口，只有候选状态；未执行Live/实际宿主或目标设备不得写PASS。旧120个prompt不改，CORE17复用图只说明验收任务归属，不是模型答对证明。
+全域完成声明以 [K/B/P边界](README.md#vulkan-coverage-scope) 为准。当前稳定域语义审计仍有缺口，只有候选状态；未执行Live/实际宿主或目标设备不得写PASS。复用图用于核对任务归属，模型验收依赖实际回答与独立评分。
 
 
 <a id="text-vector-topics"></a>
@@ -407,7 +407,7 @@ ENG13 新24题按 primary/contrast 成对输入评估，实际 path/anchor/hash/
 | Overlay/MRT、HDR、时域位置、多 Device | [composition](../05_workflows/02_render_pass_effects/add_postprocess_pass.md#text-overlay-composition) |
 | 高频变化、上传/排版卡顿与同质量预算 | [cost](../05_workflows/07_optimization/optimize_frame_time.md#text-quality-cost-budget) |
 
-不能默认引入 UI 框架、Kotlin、完整字体解析器或强制提高 minSdk。优先已有/系统资源生产，最终 Vulkan 显示不变；最多条件性评估一个小型源码算法模块。系统字体不随包分发。原始 TEXT18 prompt 与独立评审 rubric 在 tests 仓分离，rubric/标准答案/历史回答不得进入被测输入。旧题与原12题token基线不改；平台、Host、Shader、Vulkan、Live、Visual、Device 和 Package 各层独立报告。v1.0.17已合入不等于其 K/B/P 缺口自动关闭。
+不能默认引入 UI 框架、Kotlin、完整字体解析器或强制提高 minSdk。优先已有/系统资源生产，最终 Vulkan 显示不变；最多条件性评估一个小型源码算法模块。系统字体不随包分发。原始 TEXT18 prompt 与独立评审 rubric 在 tests 仓分离，rubric/标准答案/历史回答不得进入被测输入。平台、Host、Shader、Vulkan、Live、Visual、Device 和 Package 各层独立报告，K/B/P 以对应证据结算。
 
 
 <a id="delivery19-topics"></a>

@@ -585,6 +585,8 @@ pass 数量
 <a id="case-mobile-tile-resolve-high"></a>
 ## Case: Mobile Tile Resolve High
 
+证据范围为设计示例。对照同像素输入与输出，确认实际采用的 attachment 路径和采集窗口。缺少可关联的外部流量计数时只报告已测时间；目标设备的物理流量、热稳态和显示需要独立证据。
+
 ### 0. Metadata
 
 | 字段 | 内容 |
@@ -601,7 +603,7 @@ pass 数量
 ### 1. 现象
 
 - 在 Android 高端机上流畅，在中低端 Mali / Adreno 设备上发热严重、掉帧。
-- 同一场景在 Desktop GPU 上 GPU frame time 只有 4 ms，在手机上却达到 12 ms 以上。
+- 相同画面在不同设备上可能呈现不同的 CPU/GPU 等待与散热行为。跨设备帧时间只用于提出排查假设。
 - 降低 shader 复杂度、减少 overdraw 后改善有限。
 - 设备背面明显发热，长时间运行后出现 thermal throttling，帧率阶梯式下降。
 

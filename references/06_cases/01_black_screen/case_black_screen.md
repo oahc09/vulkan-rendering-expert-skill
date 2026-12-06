@@ -193,6 +193,8 @@ depth clear value  vs  compare op
 <a id="case-black-screen-caused-by-missing-image-layout-transition"></a>
 ## Case: Black Screen Caused by Missing Image Layout Transition
 
+证据范围为设计示例。先检查 producer 到 consumer 的真实访问（例如颜色附件写入后采样），再分别核对 layout、可见性和 queue ownership。Dynamic Rendering 在作用域外显式建立依赖，只有满足 local read 的能力、映射和作用域约束时才在实例内读取。用对应版本的 Sync Validation 和目标像素读回复核。
+
 ### 0. Metadata
 
 | 字段 | 内容 |

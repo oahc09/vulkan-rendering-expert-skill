@@ -96,7 +96,7 @@ VkAttachmentDescription[]
 | 字段 | 专家关注点 | 常见错误 |
 |---|---|---|
 | `attachmentCount` / `pAttachments` | 顺序决定 framebuffer 中 `pAttachments` 的索引。[SPEC] | 索引与 framebuffer attachment 不一致。[TOOL] |
-| `loadOp` / `storeOp` | 决定 tile 开始时是否清空、结束时是否写回 memory；对移动端带宽影响大。[ENGINE] | 该清空时用了 `LOAD`，该保留时用了 `DONT_CARE`。[TOOL] |
+| `loadOp` / `storeOp` | 定义附件内容的加载和保留语义。实际外部流量需要按目标设备测量。[SPEC][ENGINE] | 该清空时用了 `LOAD`，该保留时用了 `DONT_CARE`。[TOOL] |
 | `initialLayout` / `finalLayout` | render pass 开始/结束时的预期 layout，驱动据此插入 layout transition。[SPEC] | 与 pipeline barrier 中目标 layout 冲突。[TOOL] |
 | `pSubpasses` | 每个 subpass 的 color/depth/input/resolve 引用。[SPEC] | attachment reference 填 `VK_ATTACHMENT_UNUSED` 时仍影响索引。[TOOL] |
 | `pDependencies` | srcSubpass/dstSubpass、srcStageMask/dstStageMask、srcAccessMask/dstAccessMask。[SPEC] | 缺少 dependency 导致 read-before-write 或 layout transition 未同步。[TOOL] |
@@ -111,6 +111,7 @@ VkAttachmentDescription[]
 - [ ] Attachment format/sample 与 image view / framebuffer 兼容？
 - [ ] `loadOp`/`storeOp` 与每帧是否需要保留历史 attachment 内容一致？
 - [ ] Subpass dependency 是否覆盖所有跨 subpass 的 attachment 读写？
+- [ ] input attachment 所在的最后使用 subpass 是否仍有 store 访问？对 color attachment，`STORE` 和 `DONT_CARE` 都按 color attachment write 检查与 layout transition 的依赖。只有启用适用路径且选择 `NONE`，并满足该 store op 的条件时，才能省略该访问。[SPEC]
 - [ ] Render pass 创建时使用的 format 与 pipeline 创建时一致？
 - [ ] 是否启用了必要的 multiview / fragment shading rate 扩展？
 
@@ -119,6 +120,7 @@ VkAttachmentDescription[]
 - [ ] `vkCmdBeginRenderPass` 指定的 framebuffer 与 render pass 兼容？
 - [ ] `renderArea` 是否合理？（过小不能裁剪所有渲染工作，过大增加 load/store 开销）[TOOL]
 - [ ] `clearValueCount` 是否大于使用 CLEAR 的 attachment 最大索引（包括适用的 stencilLoadOp CLEAR）？它不要求等于总 attachment 数量；没有 CLEAR 附件时可为零（VUID-VkRenderPassBeginInfo-clearValueCount-00902）。[SPEC]
+- [ ] 在目标 1.4.370 的 clear-attachment 路径中，aspect 不使用多平面格式的 plane bits（VUID-VkClearAttachment-aspectMask-12556）。imageless framebuffer 开始绘制时，由 3D image 取出的 2D／2D array attachment view 需核对 depth/stencil 格式限制（VUID-VkRenderPassAttachmentBeginInfo-pAttachments-12562）。[SPEC]
 - [ ] Draw 使用的 pipeline 与当前 subpass 的 attachment 数量/格式兼容？
 
 ### 销毁阶段

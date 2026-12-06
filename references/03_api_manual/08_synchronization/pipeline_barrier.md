@@ -244,7 +244,9 @@ Vulkan 1.4 对 Pipeline Barrier 的主要变更：
 
 ### maintenance6 简化
 
-`VK_KHR_maintenance6`（1.4 核心）引入简化同步表达选项。[SPEC]
+`VK_KHR_maintenance6` 在 1.4 中提升，涉及内存绑定状态、bind/push 命令与 descriptor 等能力。Barrier 的 stage/access、队列及资源范围继续按 Synchronization2 及实际启用的功能判断。[SPEC]
+
+使用 cooperative-vector matrix conversion 时，1.4.370 的 Sync2 transfer access 组合列出 EXT 转换 stage 名称。按目标规范和启用路径查合法组合，旧版本的 NV 名称与检查继续按原版本解释。[SPEC]
 
 ### 推荐 barrier 策略
 

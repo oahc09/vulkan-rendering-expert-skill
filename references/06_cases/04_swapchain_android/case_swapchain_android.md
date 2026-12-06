@@ -7,6 +7,8 @@
 <a id="case-android-rotation-uses-old-swapchain-imageview"></a>
 ## Case: Android Rotation Uses Old Swapchain ImageView
 
+证据范围为设计示例。ImageView 和 framebuffer 跟随 swapchain 代际。命令使用的退休证据与 present 完成的证据分别判断。缩放、旋转或零尺寸返回后，检查旧代录制、错误的 fence 重置和重建后的新代引用，并在目标 Surface 上验证实际呈现。
+
 ### 0. Metadata
 
 | 字段 | 内容 |

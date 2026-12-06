@@ -194,6 +194,8 @@ Shader set/binding
 <a id="case-descriptor-references-old-image-after-resize"></a>
 ## Case: Descriptor References Old Image After Resize
 
+证据范围为设计示例。重建后分别记录新旧 ImageView、已录命令、binding flags 和最后一次在途引用。普通 binding 更新可能使已录命令失效，需要按合同重录；允许更新的 binding 仍要按实际访问与退休条件核对。用两代 View 身份、正常重建与在途负控验证。
+
 ### 0. Metadata
 
 | 字段 | 内容 |
