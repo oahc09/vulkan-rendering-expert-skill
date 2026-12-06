@@ -275,7 +275,7 @@ Windows 使用 Win32，Linux 区分 Xlib/Xcb/Wayland，Metal 使用 `VK_EXT_meta
 ### Apple portability 版本边界
 
 - 固定 Vulkan 1.4.368 headers/loader 与支持 subset 的 MoltenVK 路径，按上述规则保留 subset 枚举、设备扩展启用和 feature/property 查询。已有产品单独固定 legacy SDK 和 driver。
-- Khronos 2026-11-25 公告安排在 12 月中旬 SDK 移除 provisional `VK_KHR_portability_subset` 的规范及 headers 定义，并调整 `VK_KHR_portability_enumeration` 的 loader 规则。将公告与实际取得的 headers/loader/driver 分开记录。取得工具后重新检查 symbol、驱动 manifest、实例枚举及两条构建路径，具体行为以该版 SDK 与设备实测为准。
+- Vulkan 1.4.370 的固定规范和 headers 已移除 provisional `VK_KHR_portability_subset` 声明，Registry 保留禁用条目。若旧目标设备仍报告该扩展，按已验证的旧版 headers、loader 与 ICD 合同处理，并检查需要的 feature/property。单独登记 `VK_KHR_portability_enumeration`、驱动 manifest 和实际实例枚举结果。新 headers 的源码状态不证明新的 Apple SDK 或目标设备已通过。[1.4.370 ChangeLog](https://github.com/KhronosGroup/Vulkan-Docs/blob/ec77e84a2a1d5c56f4fead970a1db9150ec39d1b/ChangeLog.adoc)
 - Apple silicon 与 macOS 26+ 可评估 KosmicKrisp。Intel Mac、早于 macOS 26 的 Apple silicon 及当前 iOS 按各自 MoltenVK 条件评估。区分硬件、OS、headers、loader、实际 ICD 和 feature，保留项目原有 fallback 直到对应目标回归完成。[Khronos 公告](https://www.khronos.org/blog/from-portability-to-conformance-a-new-chapter-for-layered-vulkan-on-apple)
 
 普通 offscreen rendering 只用 image，不需要 surface/swapchain/present。`VK_EXT_headless_surface` 是可选的 WSI headless surface，仍走 surface 能力和 swapchain 协议，不等同 offscreen 自动支持。`VK_KHR_display` 的 display/mode/plane 直显还需独立枚举与兼容查询，不能把桌面窗口创建参数套进去。[SPEC]

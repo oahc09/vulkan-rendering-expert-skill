@@ -539,11 +539,11 @@ attachment 机制见 `render_target_model.md`；本节只做选型。
 
 | 六要素 | A：传统 RenderPass（subpass） | B：Dynamic Rendering |
 |---|---|---|
-| 适用条件 | 需要 subpass 在 tile memory 内完成 GBuffer → 光照；tile-based 移动 GPU 占比高；需兼容 Vulkan 1.2 以下 | Vulkan 1.3+；pass 间无 subpass 依赖；附件组合逐帧动态变化 |
+| 适用条件 | GBuffer → 光照可表达为 framebuffer-local 依赖，目标实现有合并机会；或需兼容较旧设备 | 设备支持且已启用 dynamic rendering；附件组合频繁变化；局部读取按对应能力另查 |
 | 不适用条件 | 附件组合高度动态（VkRenderPass / VkFramebuffer 数量随组合爆炸，>100 组合即难管理） | 需要 on-tile 附件复用，但设备不支持所需 dynamic rendering local read 功能或附件类型；不能仅凭版本低于 Vulkan 1.4 排除扩展路径 |
-| 收益 | tile-based GPU 上多 subpass 显著降低 bandwidth [VENDOR] | 消除 RenderPass / Framebuffer 预创建与缓存管理，与 RG 动态附件契合 |
+| 收益 | 可减少外部读写，是否合并和实际收益按目标配置与设备测量 [VENDOR] | 减少 RenderPass / Framebuffer 预创建与缓存管理，与 RG 动态附件契合 |
 | 复杂度 | subpass dependency 声明与兼容性管理；团队需理解 tile 模型 | 低；pass 间同步全部显式（通常交给 RG 推导） |
-| 性能风险 | 桌面 IMR 上 subpass 收益趋零；兼容性误判引发 pipeline 重建 | tile-based GPU 上放弃 subpass → GBuffer 往返主存，bandwidth 上升，中低端 Android 机型需实测 frame time 差异 [ANDROID][VENDOR] |
+| 性能风险 | 合并受附件格式、采样数、依赖和实现限制；兼容性误判引发 pipeline 重建 | 采样跨 pass 的中间结果可能增加外部流量；在目标设备上保持画质与负载一致，测带宽和帧时间 [ANDROID][VENDOR] |
 | 重新评估条件 | 选 A 后：目标转为桌面为主且 RP / Framebuffer 对象数 >100、维护成本高 → 评估 B | 选 B 后：目标转向 tile-based 为主、引入 deferred on-tile 光照、profile 显示 bandwidth 受限 → 评估 subpass 或 dynamic rendering local read（Vulkan 1.4 核心或 `VK_KHR_dynamic_rendering_local_read` 扩展路径，[SPEC]） |
 
 Local read 能力检查：低于 Vulkan 1.4 时，查询并启用 `VK_KHR_dynamic_rendering_local_read`，满足其依赖（`VK_KHR_dynamic_rendering` 或 Vulkan 1.3），并查询、启用 `dynamicRenderingLocalRead` feature。Vulkan 1.4 核心仅保证 storage resources 与单采样颜色附件的 local read；深度/模板和多采样附件分别核对 `dynamicRenderingLocalReadDepthStencilAttachments`、`dynamicRenderingLocalReadMultisampledAttachments` 属性。功能可用不等于保证 on-tile 性能收益，仍需目标设备实测。[SPEC][VENDOR] 依据：[扩展与核心化边界](https://docs.vulkan.org/refpages/latest/refpages/source/VK_KHR_dynamic_rendering_local_read.html)。
@@ -655,12 +655,12 @@ Vulkan Mapping：A → 状态写入 `VkGraphicsPipelineCreateInfo` 各状态结�
 
 ### tile-based GPU 对 D1 / D6 的影响
 
-- tile-based GPU（Mali / Adreno / PowerVR）以 tile memory 为中心，bandwidth 是第一性能约束。D1 的多 subpass 路径在 tile 内完成 GBuffer → 光照可避免往返主存，收益可能压倒 Dynamic Rendering 的简洁性——这是"不默认 Dynamic Rendering"硬规则的移动端依据。[ANDROID][VENDOR]
-- D6 的四类分组在移动端更敏感：设备显存 budget 小，transient 未从 persistent 中拆分时显存峰值直接放大；aliasing 成为必要手段而非可选优化（机制与移动端注意见 `render_graph_resource_lifetime.md` 移动端小节）。[ANDROID]
+- 对 framebuffer-local 候选测量外部流量、GPU 时长和画质等价性。带宽是否主导由负载和测量决定。多 subpass 只提供实现优化机会，品牌、API 组织与片上驻留不构成一一对应。[ANDROID][VENDOR]
+- D6 先区分 transient 与 persistent 的寿命并记录内存峰值。预算满足时可以保留独立分配，达到预算上限时比较缩小资源、减少并存和 aliasing。aliasing 需要合法的内存要求、非重叠使用和显式依赖。[ANDROID][ENGINE]
 
 ### bandwidth 预算对 aliasing 策略的影响
 
-- aliasing 决策必须以 bandwidth 实测为依据：aliasing 降低峰值显存（移动端关键收益），但可能破坏 tile memory 复用，两者方向在不同器件上可能相反。[VENDOR]
+- aliasing 的采用依据包括峰值内存、带宽和关键路径成本。峰值下降可以与带宽恶化同时出现，应在固定设备和工作负载下分别比较。[ENGINE][VENDOR]
 - 架构约束：aliasing 开关必须是运行时可切换的设备分档策略，而不是编译期常量。[ENGINE]
 
 ### Surface 生命周期对 Swapchain-dependent 资源组的影响

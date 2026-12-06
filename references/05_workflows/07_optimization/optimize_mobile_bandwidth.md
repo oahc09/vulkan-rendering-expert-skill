@@ -117,7 +117,7 @@ Pipeline 状态：
 
 ## 8. 实现步骤
 
-1. **测量 baseline bandwidth**：使用 AGI / Snapdragon Profiler 抓取典型场景，记录 read/write bytes per frame、各 attachment 占比 [TOOL]。
+1. **测量 baseline bandwidth**：按目标 GPU 和工具版本检查实际可用的流量计数器，记录 read/write bytes per frame 与采样窗口。只有工具可归因到附件时才列出各 attachment 占比。[TOOL]
 2. **选择合适 attachment format**：
    - LDR color：`R8G8B8A8_UNORM` 或 `B8G8R8A8_UNORM`；
    - HDR color：`R11G11B10_UFLOAT` 或 `R10G10B10A2_UNORM`（精度足够时）；
@@ -157,7 +157,7 @@ Pipeline 状态：
 - rotation / resize 改变 extent 后，attachment 尺寸与 bandwidth 预算需重新计算；必要时动态调整 resolution scale。
 - pause / resume 不自动释放 transient attachment；由应用在相关提交完成后退休，按实际尺寸变化决定是否重建。
 - 不同内容和设备对 compression 的质量/成本不同；ASTC block size 按内容误差、支持能力与实测选择，不按品牌固定 [ENGINE]。
-- TBDR 上 `STORE_OP_STORE` 的 attachment 数量直接影响 external memory bandwidth；尽量减少需要 store 的 attachment [ANDROID]。
+- 审核每个需要 `STORE_OP_STORE` 的附件及下游消费者。减少无用保留后，按目标设备计数器验证外部流量变化。[ANDROID]
 - AGI / logcat 验证：关注 `GPU Memory Read/Write`、`External Memory Bandwidth`、各 render target 读写量。
 
 ---

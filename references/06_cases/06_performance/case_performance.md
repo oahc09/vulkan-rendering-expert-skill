@@ -612,7 +612,7 @@ pass 数量
 
 ### 2. 初始上下文
 
-- 平台：Android，目标 GPU 为 Mali / Adreno 等 TBDR（Tile-Based Deferred Rendering）架构。
+- 平台：Android。按实际 GPU 型号、代际、驱动和可采集计数器登记设备。品牌本身不决定该场景采用何种 tile 路径。
 - 渲染管线包含多个 offscreen pass：shadow map、G-Buffer、SSAO、blur、tonemapping 等。
 - 每个 offscreen pass 使用独立的 color / depth attachment，render pass 之间通过 image barrier 衔接。
 - 部分 pass 的 `loadOp` / `storeOp` 使用默认值，未针对 TBDR 优化。
@@ -633,19 +633,19 @@ CPU 提交太慢导致 GPU 饿死；
 驱动对某个 extension 支持不好。
 ```
 
-但 AGI 显示 GPU active 时间集中在 fragment 阶段，而 External Memory Bandwidth 异常高；RenderDoc 中每个 offscreen pass 结束都会触发 store/resolve。最终发现是 tile memory 被反复 flush 到 system memory，造成大量外部带宽 `[TOOL]` `[ANDROID]`。
+如果运行时外部流量偏高且捕获显示多个中间附件需要跨 pass 保留，可把附件搬运列为候选解释。捕获中的 store/resolve 声明只能定位逻辑操作，实际外部搬运需要对齐目标设备计数器与对照运行。
 
 ---
 
 ### 4. 排查路径
 
 1. 用 AGI 捕获一帧，查看 `External Memory Read Bandwidth` / `External Memory Write Bandwidth` counter。
-2. 对比同场景 Desktop 与 Mobile 的 bandwidth 差异，确认 mobile 带宽异常高。
+2. 在同一目标设备固定输入、画质、分辨率和采样窗口，对照两条附件路径。跨设备结果另记。
 3. 在 RenderDoc 中检查每个 render pass 的 `loadOp` / `storeOp` / `stencilStoreOp` 设置。
-4. 统计有多少 color / depth attachment 在 pass 之间被 store 出去再 load 回来。
+4. 统计附件保留和再次读取的逻辑需求，并按时间窗核对实际流量。
 5. 检查是否使用了 `STORE` + `LOAD` 组合，而没有使用 `DONT_CARE` / `CLEAR`。
 6. 检查 MSAA color / depth 的 resolve 方式：是 tile-local resolve 还是写入系统内存后再 resolve。
-7. 在 Mali GPU 上使用 Mali Offline Compiler 或 Streamline 查看 tile read/write 比例。
+7. Mali Offline Compiler 用于目标 GPU 的离线 shader 估算。运行时流量使用目标设备实际提供的 Streamline、AGI 或等价计数器，记录计数定义和有效采样范围。[Arm Mali Offline Compiler](https://developer.arm.com/Tools%20and%20Software/Mali%20Offline%20Compiler)
 8. 临时将部分 offscreen pass 合并为 subpass，复测 bandwidth 变化。
 
 ---
@@ -659,10 +659,8 @@ CPU 提交太慢导致 GPU 饿死；
 
 ### RenderDoc / AGI
 
-- AGI counter：`External Memory Read Bandwidth` 和 `External Memory Write Bandwidth` 显著高于同类游戏。
-- AGI counter：`Tile Read Bandwidth` / `Tile Write Bandwidth` 比例异常，或 `Pixel Fill` 占用高。
-- RenderDoc：每个 offscreen pass 的 render target 在 pass 结束后被 store 到 system memory，下一 pass 又被 load 进来。
-- RenderDoc Pixel History：同一像素在多个 pass 之间反复写入 external memory。
+- 硬件流量计数器存在时，对照同设备相同负载的外部 read/write bytes 或带宽，并标明单位与时间窗。
+- RenderDoc 的附件状态、资源使用和 Pixel History 用于确认逻辑写入、读取和内容。物理访存和 tile 驻留由适用的设备测量验证。
 - 关键 resource：offscreen color images、depth stencil images、MSAA resolve targets。
 
 ### Log / Code
@@ -673,14 +671,14 @@ CPU 提交太慢导致 GPU 饿死；
 // 默认 store，导致 tile memory flush
 VkAttachmentDescription colorAtt = {};
 colorAtt.loadOp  = VK_ATTACHMENT_LOAD_OP_CLEAR;
-colorAtt.storeOp = VK_ATTACHMENT_STORE_OP_STORE;  // 不需要 downstream 时也应 store
+colorAtt.storeOp = VK_ATTACHMENT_STORE_OP_STORE;  // 核对是否有后续消费者
 
 // 下一 pass 又重新 load
 depthAtt.loadOp  = VK_ATTACHMENT_LOAD_OP_LOAD;
 depthAtt.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
 ```
 
-- Mali Streamline 输出示例：
+- 仅作报告格式示例（合成数值，计数器实际可用性按目标查询）：
 
 ```text
 External Memory Read:  4.2 GB/s
@@ -693,7 +691,7 @@ Tile Write:            1.1 GB/s
 
 ### 6. 根因
 
-根因：TBDR GPU 上以 `STORE` + `LOAD` 方式反复将 tile-local color / depth 数据写回系统内存，并在后续 pass 重新读入，造成极高的 external memory bandwidth 和发热 `[ANDROID]` `[ENGINE]`。
+待验证假设：跨 pass 保留和读取 color/depth 增加外部流量。若调整保留策略后外部流量、pass 耗时和画面都符合预期，该解释更可信；若只有 shader 时间变化或缺少硬件轨道，分别保留其他解释和缺测项。
 
 ---
 
@@ -707,10 +705,9 @@ Tile Write:            1.1 GB/s
 
 ### Structural Fix（结构性 / 防复发修复）
 
-- 使用 Vulkan subpass 和 `VkSubpassDependency`，将多个读写步骤合并到同一个 render pass 内，数据保留在 tile memory 中。
-- 使用 `INPUT_ATTACHMENT` 在 subpass 间共享 on-chip 数据，而不是 store/load external image。
-- 对 MSAA，使用 resolve attachment 让 resolve 发生在 tile memory 内，而不是先 store 再 compute resolve。
-- 使用 transient attachment（`VK_IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT` + lazily allocated memory）存放中间结果 `[SPEC]`。
+- framebuffer-local 读写可比较 subpass/input attachment、已启用且附件满足条件的 dynamic rendering local read，以及 sampled-image 路径。实现是否留在片上按目标测量。
+- 对 MSAA，比较合法 attachment resolve 与其他适用路径的画面、外部流量和 pass 成本。
+- 中间结果生命周期允许时考虑 transient attachment；lazily allocated memory 需有相容的内存类型，收益需实测。[Khronos Subpasses 样例](https://docs.vulkan.org/samples/latest/samples/performance/subpasses/README.html)
 
 - 建立 RenderGraph，自动识别 transient resource 并分配 transient attachment。
 - 在 material/postprocess 系统中显式声明 attachment 的 downstream 使用意图，驱动 store/load 决策。
@@ -733,7 +730,7 @@ Tile Write:            1.1 GB/s
 
 ### 9. 经验抽象
 
-TBDR 的性能瓶颈往往不在 ALU，而在 tile memory 与 external memory 之间的搬运。设计渲染管线时必须把 attachment 的 store/load 视为 first-class 决策：
+先按下游消费者决定附件的保留策略，再分别测量 shader、附件流量和关键路径成本：
 
 ```text
 这个 render target 是否会被下一 pass 读取？
