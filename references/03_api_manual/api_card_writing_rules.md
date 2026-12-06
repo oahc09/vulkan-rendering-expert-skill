@@ -26,7 +26,9 @@
 API 卡片中的 `来源等级` 必须统一使用以下标签：
 
 ```text
-[SPEC]     Vulkan Specification / Reference Pages 明确要求
+[SPEC]     Vulkan Specification 明确要求
+[REGISTRY] Vulkan Registry 的名称、成员、扩展和版本定义
+[REF]      官方 Reference Pages 的命令、参数和 Valid Usage
 [GUIDE]    Vulkan Guide / Khronos Tutorial / Samples 建议
 [ANDROID]  Android NDK / Android Game Vulkan / AGI 文档
 [TOOL]     Validation Layer / RenderDoc / AGI 可验证
@@ -34,10 +36,11 @@ API 卡片中的 `来源等级` 必须统一使用以下标签：
 [HEUR]     启发式经验，需要结合项目判断
 ```
 
-建议规则：
+按 [来源等级与规则强度](../01_source_map_and_api_manual_strategy/source_tags.md) 写卡：
 
 ```text
-硬规则必须来自 [SPEC] / [ANDROID] / [TOOL]
+硬规则须有 [SPEC] / [REGISTRY] / [REF]，或平台限定的 [ANDROID] 依据
+[TOOL] 记录观测、验证路径及对应工具和配置
 默认建议可以来自 [GUIDE] / [ENGINE]
 性能经验必须标注 [ENGINE] 或 [HEUR]
 ```

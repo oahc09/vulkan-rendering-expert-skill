@@ -85,7 +85,7 @@
 
 **Claude Code**
 
-复现已通过离线回执的 v1.0.21 候选时，固定到对应提交：
+下面命令复现一个已经通过离线回执的**历史固定候选**。当前开发分支与最近已验的两仓配对可分别从 [Tests 状态页](https://github.com/oahc09/vulkan-rendering-expert-skill-tests/blob/main/docs/v1.0.22-status.md) 和相应 CI 回执查询。
 
 ```bash
 git clone https://github.com/oahc09/vulkan-rendering-expert-skill ~/.claude/skills/vulkan-rendering-expert-skill

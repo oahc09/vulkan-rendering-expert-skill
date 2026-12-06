@@ -81,7 +81,7 @@ This skill follows the Agent Skills specification: the repository root is the sk
 
 **Claude Code**
 
-Pin the v1.0.21 candidate that passed the offline receipt:
+Use this pinned historical v1.0.21 candidate to reproduce its offline receipt. The [Tests status page](https://github.com/oahc09/vulkan-rendering-expert-skill-tests/blob/main/docs/v1.0.22-status.md) and corresponding CI receipts track current development and verified pairs.
 
 ```bash
 git clone https://github.com/oahc09/vulkan-rendering-expert-skill ~/.claude/skills/vulkan-rendering-expert-skill

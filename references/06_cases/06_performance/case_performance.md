@@ -14,7 +14,8 @@
 | 类型 | 性能 / Barrier / Synchronization |
 | 平台 | 通用 / Android |
 | 严重程度 | P1 |
-| 来源等级 | `[CASE] [TOOL] [ENGINE] [SPEC]` |
+| 证据类型 | 设计示例。无固定设备、构建或原始 trace 与本案例绑定 |
+| 来源等级 | `[ENGINE] [SPEC]`。工具检查属于待执行验证 |
 | 关联模块 | API Manual / Debug Playbook / Workflow |
 
 ---
@@ -22,7 +23,7 @@
 ### 1. 现象
 
 - 帧率整体达标，但帧时间（frame time）抖动明显，偶发几十毫秒的尖峰。
-- GPU 利用率不低，但 AGI / RenderDoc 显示每个 render pass 之间存在大量空闲气泡（bubble）。
+- 可能同时观察到聚合 GPU 利用率较高与局部队列空闲。先核对计数范围和 trace 轨道。
 - 同屏对象数、shader 复杂度、分辨率未发生明显变化时，帧时间仍不稳定。
 - 关闭部分后处理 pass 后帧时间反而下降得不明显，因为气泡主要集中在 pass 切换处。
 
@@ -51,18 +52,18 @@ CPU 侧提交不够快，导致 GPU 饿死；
 驱动 bug 导致帧时间波动。
 ```
 
-但 AGI 显示 GPU active 时间并不长，大量时间消耗在 idle bubble 上；RenderDoc 中每个 draw 本身耗时很低，而 pass 之间等待时间很长。最终发现是 barrier 过于保守，导致 pipeline 被频繁排空 `[TOOL]`。
+若同一时间窗内的提交、GPU 队列与资源访问显示 producer 和 consumer 中间存在等待，优先检查 barrier 范围。对照 CPU 供给、其他队列占用、驱动编译和帧率节奏后再判定根因。
 
 ---
 
 ### 4. 排查路径
 
-1. 用 Tracy / Systrace 确认 CPU 主线程不阻塞，排除 CPU bound。
+1. 用 Tracy / Systrace 对齐 CPU 准备、提交和 GPU 工作。主线程空闲时继续核对其他提交线程与帧率节奏。
 2. 用 AGI System Profiler / RenderDoc 查看 GPU 时间线，定位 idle bubble。
 3. 在 RenderDoc 中展开每个 pass，统计 `vkCmdPipelineBarrier` 数量和位置。
 4. 对单个 resource 做跟踪，确认 barrier 的 src/dst stage 是否覆盖了整个 pipeline。
-5. 用 timer query（`VK_EXT_calibrated_timestamps` 或 `vkCmdWriteTimestamp`）测量每个 pass 的实际执行时间和等待时间。
-6. 对比 barrier 移除前后的 GPU 时间线，量化 bubble 大小。
+5. 用 `vkCmdWriteTimestamp` 或已启用 synchronization2 的 `vkCmdWriteTimestamp2` 记录同队列区间，核对有效位、period 和结果可用性。区间中的等待归因还需要队列时间线和依赖证据。
+6. 保留必要依赖，只收窄有证据的范围后重跑相同输入，对比相关区间和帧时间分布。
 7. 将保守的 `ALL_COMMANDS` / `ALL_GRAPHICS` stage 替换为精确 stage，复测。
 
 ---
@@ -71,14 +72,13 @@ CPU 侧提交不够快，导致 GPU 饿死；
 
 ### Validation Layer
 
-- 通常无 error，但可能报告大量 `SYNC-HAZARD` 警告（如果 barrier 缺失）。
-- 过度同步不会触发 validation error，因此不能依赖 Validation Layer 发现 `[SPEC]`。
+- 开启 Sync Validation 后检查已执行访问是否报 hazard，覆盖范围由层版本、配置和执行路径限定。
+- 依赖合法时，过宽的同步成本仍需要在目标设备测量。
 
 ### RenderDoc / AGI
 
-- AGI GPU Counter：`GPU Utilization` 锯齿状，`External Memory Bandwidth` 出现离散尖峰。
-- AGI GPU Timeline：相邻 pass 之间存在大块 idle（empty wave / no active cluster）。
-- RenderDoc Texture Viewer：intermediate image 在相邻 pass 间频繁在 `COLOR_ATTACHMENT_OPTIMAL` 与 `SHADER_READ_ONLY_OPTIMAL` 之间切换。
+- AGI：若目标工具提供相关轨道，将活动、外部流量、提交和队列等待对齐，记录有效采样窗与缺失项。
+- RenderDoc：核对 intermediate image 的实际 layout、barrier、读写顺序和内容。
 - 关键 resource：intermediate color images、depth stencil image、各 pass 的 pipeline barrier 调用点。
 
 ### Log / Code
@@ -95,19 +95,13 @@ vkCmdPipelineBarrier(cmd,
     1, &imageBarrier);
 ```
 
-- Timer query 日志：
-
-```text
-Pass A execution: 0.8 ms
-Barrier wait:    1.2 ms   <-- GPU 空泡
-Pass B execution: 0.6 ms
-```
+- 实测记录应包含设备、驱动、构建、层配置、计时区间和修改前后的原始读数。本设计示例未执行。
 
 ---
 
 ### 6. 根因
 
-根因：每个 render pass 之间都插入全局、粗粒度的 pipeline barrier，导致 GPU 必须排空上游所有工作才能开始下游工作，产生大量空泡和帧时间抖动 `[ENGINE]`。
+待验证的根因：过宽的执行或访问范围约束了不需要等待的工作。实际影响须按所选队列、命令顺序、stage/access scope 和资源范围核对。
 
 ---
 
@@ -116,15 +110,15 @@ Pass B execution: 0.6 ms
 ### Minimal Fix（针对根因的最小修复）
 
 - 将 barrier 的 `srcStageMask` / `dstStageMask` 从 `ALL_COMMANDS` 或 `ALL_GRAPHICS` 改为具体 stage（如 `COLOR_ATTACHMENT_OUTPUT` → `FRAGMENT_SHADER`）。
-- 将 `srcAccessMask` / `dstAccessMask` 从 `MEMORY_READ_BIT | MEMORY_WRITE_BIT` 改为具体 access（如 `COLOR_ATTACHMENT_WRITE` → `SHADER_SAMPLED_READ`）。
+- 将 access 收窄到实际访问。例如颜色写后被 fragment shader 采样，旧接口用 `VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT` → `VK_ACCESS_SHADER_READ_BIT`；同步2可表达为 `VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT` → `VK_ACCESS_2_SHADER_SAMPLED_READ_BIT`。
 - 合并相邻且依赖相同的 barrier：多张 image 合并到一个 `vkCmdPipelineBarrier` 调用中。
 
 ### Structural Fix（结构性 / 防复发修复）
 
 - 引入 RenderGraph / FrameGraph，由系统自动推导所需 barrier，避免手写保守 barrier。
-- 对可预测的资源依赖使用 `VkSubpassDependency` 或 Dynamic Rendering 的 `VkSubpassBeginInfo` / `VkRenderingAttachmentInfo` 内建同步。
-- 使用 `VK_KHR_synchronization2`（`vkCmdPipelineBarrier2KHR`），通过 `VkImageMemoryBarrier2` 更精确地表达 stage/access `[SPEC]`。
-- 区分 intra-frame transient resource 与 cross-frame persistent resource，对前者放宽 barrier。
+- 传统 RenderPass 按 producer 和 consumer 选择 `VkSubpassDependency` 或实例外依赖。Dynamic Rendering 的附件声明须匹配实际 layout；跨实例依赖和需要的布局转换在实例外显式建立。启用 local read 后，实例内 barrier 仍受适用的 layout、stage/access、队列族及 feature 条件限制。[Dynamic Rendering API 卡](../../03_api_manual/07_rendering/dynamic_rendering.md)
+- 使用已启用的 synchronization2，在相应核心或 KHR 路径通过 `VkImageMemoryBarrier2` 表达实际范围。[SPEC]
+- 区分帧内 transient 与跨帧资源，分别核对代际、访问范围及退役证据。
 
 - 建立 barrier 审计规则：禁止 `ALL_COMMANDS` 作为 stage mask，除非有明确理由。
 - CI 中运行 AGI frame capture，检测 GPU idle bubble 比例；超过阈值自动报警。
@@ -136,12 +130,11 @@ Pass B execution: 0.6 ms
 ### 8. 修复后验证
 
 - [ ] Validation clean。
-- [ ] AGI GPU Timeline 中 idle bubble 明显减少或消除。
-- [ ] 帧时间标准差下降 50% 以上。
-- [ ] 各 pass 的 timer query 等待时间接近 0。
+- [ ] 固定设备、驱动、构建、输入、画质和采样窗，记录修改前后的帧时间分布与尾部变化。
+- [ ] 对齐可见 GPU 队列和 pass 区间，核对等待是否如预期缩短，缺测项明确标注。
 - [ ] 多帧运行稳定，无异常抖动。
 - [ ] resize / rotation 后 barrier 仍然精确。
-- [ ] 关闭/开启后处理链路时，GPU active 时间随 pass 数线性增长，而非出现空泡。
+- [ ] 无稳定收益时保留原方案，记录范围与可复查的反例。
 
 ---
 
@@ -156,7 +149,7 @@ Barrier 不是越多越好。每多一个 barrier，都是在 GPU pipeline 上�
 是否可以用 subpass dependency / event / synchronization2 替代 pipeline barrier？
 ```
 
-过度同步不会触发 Validation Error，却会直接吃帧时间，是最隐蔽的性能陷阱之一 `[ENGINE]`。
+过宽依赖可能限制并行，是否增加关键路径成本由目标时间线和 A/B 结果判断。[ENGINE]
 
 ---
 
@@ -164,7 +157,7 @@ Barrier 不是越多越好。每多一个 barrier，都是在 GPU pipeline 上�
 
 1. 禁止无明确理由使用 `ALL_COMMANDS` / `ALL_GRAPHICS` 作为 barrier stage mask。
 2. 每个手写 barrier 必须注释说明 producer 和 consumer 的具体 stage 与 access。
-3. 相邻 pass 的 barrier 优先合并，减少 pipeline flush 次数。
+3. 相邻依赖的作用域兼容且合并后仍满足所需命令顺序时，可对照合并对提交与 GPU 时间线的影响。
 4. 多 pass 后处理链路优先使用 RenderGraph 自动推导 barrier。
 5. 对 TBDR 移动 GPU，避免在 tile 内产生不必要的 image layout transition。
 6. 定期用 AGI / RenderDoc 检查 GPU idle bubble，设定阈值并持续监控。
