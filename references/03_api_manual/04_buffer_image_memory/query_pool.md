@@ -113,6 +113,13 @@ VkDevice
    duration_ns = ticks * timestampPeriod
    - validBits 来自所用 queue family；period 来自 VkPhysicalDeviceLimits
    - 64_BIT 只决定读取位宽，不扩展硬件计数器；未知回绕/时钟关系不输出时长
+   - 合理性校验（host 外包窗口判据）：GPU 区间时长必须 ≤ 对应提交的 host
+     外包窗口时长（从提交前到完成证据确认的 host 单调时钟区间）加计时精度
+     容差；超出即拒绝该样本（逆序、跨整周期歧义或身份错误都可能伪装成
+     接近整周期的不可能长区间）。合法 wrap（区间真实跨过计数回绕点且
+     时长在窗口内）保留。不得直接相减未经校准的 CPU/GPU 绝对时间戳；
+     只比较各自时钟域内的区间时长。availability 非零、run/frame/queue
+     身份与本轮 reset 代际一致是消费前提，缺失或错误一律拒绝。
 ```
 
 ### 4.3 Pipeline Statistics Query
@@ -353,7 +360,7 @@ Query pool 是 Vulkan 中少有的“GPU 写、host 读”对象，最容易出�
 
 **失败**：新一轮 GPU reset 尚未执行时，host 读到的 availability 可能来自上一轮；WAIT_BIT 也不能区分 generation。先证明 reset 已执行，再轮询本轮结果。VK_NOT_READY 是未就绪，不复用槽、不当作零时长；等待不可达结果可能永久阻塞。槽耗尽时延后采样/扩大合法容量，不覆盖 in-flight query。[SPEC][ENGINE]
 
-**结果与单位**：按类型、统计项数量、64_BIT 和 WITH_AVAILABILITY_BIT 计算 dataSize/stride；availability 字段与所选结果位宽一致。普通 timestamp 差值按 timestampValidBits 做模差并乘 timestampPeriod（ns/tick），64-bit 结果不增加硬件 validBits；必须确保测量间隔短于可消歧回绕周期，不跨无校准时钟域直接相减。[SPEC]
+**结果与单位**：按类型、统计项数量、64_BIT 和 WITH_AVAILABILITY_BIT 计算 dataSize/stride；availability 字段与所选结果位宽一致。普通 timestamp 差值按 timestampValidBits 做模差并乘 timestampPeriod（ns/tick），64-bit 结果不增加硬件 validBits；必须确保测量间隔短于可消歧回绕周期，不跨无校准时钟域直接相减。模差结果还须通过 host 外包窗口判据：GPU 区间时长 ≤ 对应提交、完成证据所界定的 host 外包窗口时长加计时精度容差，否则拒绝为不可能区间（不进入有效性能样本）；合法回绕且时长在窗口内的样本保留。availability、run/frame/queue 身份与 reset 代际任一缺失或不一致同样拒绝。[SPEC][ENGINE]
 
 **专项路径**：校准时间先枚举可用 time domains，调用 vkGetCalibratedTimestampsKHR/EXT 并记录 maxDeviation，CPU/GPU 对齐需包含不确定度。performance query 另枚举 counters、counter scope 与 pass count，获取 profiling lock 后才 begin command buffer；lock 在相关 CB 的 recording/executable/pending 状态都须持有，完成所有要求的 passes 后才解读结果。[SPEC]
 
@@ -406,7 +413,11 @@ Video status、多队列时钟关联或 Vulkan SC 当作已完成。上节 1.4.3
 
 本族只对 64_BIT 结果进行时长换算；32 位结果仅验证布局/就绪，不假定截断或饱和行为可逆。
 只有两端属于同一已证明计时域、同代且可用，并有独立区间上界证明其短于
-`2^validBits * timestampPeriod`，才将模差换算为纳秒。缺少这些条件返回
+`2^validBits * timestampPeriod`，才将模差换算为纳秒。换算结果还须 ≤ 对应
+提交的 host 外包窗口时长（提交前至完成证据确认的 host 单调时钟区间）加
+计时精度容差；超出即按不可能区间拒绝，不以接近整周期的模差冒充长耗时。
+只比较 CPU/GPU 各自时钟域内的区间时长，不直接相减未经校准的绝对时间戳；
+availability 缺失/为零或 run、frame、queue 身份不一致时同样拒绝消费。缺少这些条件返回
 UNKNOWN / NOT_READY / STALE，而不是输出零、负数或未经证明的百分比收益。
 32 位读取不能保留超过其位宽的信息；64 位读取也不能扩大硬件 validBits。
 TOP/BOTTOM 包络区间不等于某条 fill/dispatch 的独占执行时间。

@@ -6,6 +6,8 @@
 
 <a id="case-descriptor-binding-mismatch"></a>
 ## Case: Descriptor Binding Mismatch
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -193,6 +195,8 @@ Shader set/binding
 
 <a id="case-descriptor-references-old-image-after-resize"></a>
 ## Case: Descriptor References Old Image After Resize
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 证据范围为设计示例。重建后分别记录新旧 ImageView、已录命令、binding flags 和最后一次在途引用。普通 binding 更新可能使已录命令失效，需要按合同重录；允许更新的 binding 仍要按实际访问与退休条件核对。用两代 View 身份、正常重建与在途负控验证。
 
@@ -385,6 +389,8 @@ swapchain
 
 <a id="case-pipeline-layout-mismatch"></a>
 ## Case: Pipeline Layout Mismatch
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -581,6 +587,8 @@ Shader set/binding
 
 <a id="case-uniform-alignment-error"></a>
 ## Case: Uniform Alignment Error
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -796,6 +804,8 @@ CPU struct layout (std140/std430)
 
 <a id="case-descriptor-heap-slot-stride"></a>
 ## Case: Descriptor Heap Slot Stride 与写入大小混淆
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 

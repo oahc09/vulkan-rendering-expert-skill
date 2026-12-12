@@ -16,7 +16,7 @@
 
 ## 1. 一句话定位
 
-Attachment 的 load/store operation 决定 render pass 或 dynamic rendering 开始与结束时，attachment 内容如何进入和离开 tile memory，是带宽、功耗与画面正确性的关键开关。[SPEC]
+Attachment 的 load/store operation 规定 render pass 或 dynamic rendering 开始与结束时 attachment 内容的保留语义：开始时是否需要既有内容（LOAD）、以 clear 值初始化（CLEAR）或内容未定义（DONT_CARE），结束时内容是否保留供后续读取（STORE）或可丢弃（DONT_CARE）。[SPEC] 规范只规定内容保留语义，不规定 tile memory 驻留、片外流量或功耗；这些物理结果取决于实现（架构、驱动与负载），须以目标设备计数器或同条件对照测量判定，不能由枚举值直接推出。[ENGINE]
 
 ---
 
@@ -33,12 +33,12 @@ VkAttachmentDescription（render pass）
 ### 上游依赖
 
 - Attachment image 的当前内容是否需要保留。[SPEC]
-- Tile-based GPU 的 tile memory 是否需要回填。[ENGINE]
+- Attachment 既有内容是否仍被后续读取，从而必须保留。[SPEC]
 
 ### 下游影响
 
 - 决定 render pass 结束后 attachment 的内容是否可用作 texture、resolve、present。[SPEC]
-- 决定移动端功耗与带宽。[ENGINE]
+- 可能影响移动端功耗与带宽，但物理流量与收益须目标设备计数器/同条件测量确认，不由 load/store 枚举决定。[ENGINE]
 
 ---
 

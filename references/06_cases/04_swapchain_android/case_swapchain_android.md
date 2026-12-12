@@ -6,6 +6,8 @@
 
 <a id="case-android-rotation-uses-old-swapchain-imageview"></a>
 ## Case: Android Rotation Uses Old Swapchain ImageView
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 证据范围为设计示例。ImageView 和 framebuffer 跟随 swapchain 代际。命令使用的退休证据与 present 完成的证据分别判断。缩放、旋转或零尺寸返回后，检查旧代录制、错误的 fence 重置和重建后的新代引用，并在目标 Surface 上验证实际呈现。
 
@@ -190,6 +192,8 @@ Swapchain recreate 不是只重建 `VkSwapchainKHR`。
 
 <a id="case-extent-zero-swapchain-create"></a>
 ## Case: Extent Zero Swapchain Create
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -370,6 +374,8 @@ currentExtent == {0xFFFFFFFF, 0xFFFFFFFF} → 需要自行选择 extent
 
 <a id="case-pause-resume-black-screen"></a>
 ## Case: Pause Resume Black Screen
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -566,6 +572,8 @@ resume: 获取新 surface → 重建 swapchain → 重建依赖资源 → 重置
 
 <a id="case-surface-destroyed-but-render-thread-still-presents"></a>
 ## Case: Surface Destroyed But Render Thread Still Presents
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -744,6 +752,8 @@ Surface / ANativeWindow 生命周期和 render thread 状态机是同等重要�
 <a id="multi-output-generation-case"></a>
 <a id="case-preview-closure-invalidates-another-output"></a>
 ## Case: Preview Closure Invalidates Another Output（设计案例，非真机事故报告）
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 现象与输入
 A是预览、B是实际输出，共享device；A关闭后B黑屏，旧A resize回调晚于新代create。没有源码/日志时这是待验证假设，不能声称已定位。

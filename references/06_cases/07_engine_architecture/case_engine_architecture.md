@@ -6,6 +6,8 @@
 
 <a id="case-per-frame-resource-design"></a>
 ## Case: Per Frame Resource Design
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -204,6 +206,8 @@ Command buffer 的 reset 和录制必须在 fence wait 之后。
 
 <a id="case-pipeline-cache-strategy"></a>
 ## Case: Pipeline Cache Strategy
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -250,7 +254,7 @@ Shader 实时编译慢，应该改异步编译；
 Pipeline cache 没有效果，不需要做。
 ```
 
-但实测有 cache 时二次启动的 pipeline 创建时间下降 80% 以上；问题集中在 cache 的持久化范围、校验规则、失效策略和预热时机不清晰 `[TOOL]`。最终确认是 pipeline cache 的架构策略不完善 `[ENGINE]`。
+示例测量（设计示例的合成数值，无设备/驱动/构建绑定，待目标设备复测）中，有 cache 时二次启动的 pipeline 创建时间下降 80% 以上；问题集中在 cache 的持久化范围、校验规则、失效策略和预热时机不清晰 `[TOOL]`。最终确认是 pipeline cache 的架构策略不完善 `[ENGINE]`。
 
 ---
 
@@ -342,7 +346,7 @@ vkCreatePipelineCache(device, &ci, nullptr, &cache);
 
 - [ ] Validation clean。
 - [ ] 首次安装启动时，基础 pipeline cache 成功加载且命中率高。
-- [ ] 二次启动 pipeline 创建总耗时下降 70% 以上。
+- [ ] 二次启动 pipeline 创建总耗时下降达到项目预登记目标（示例口径为 70% 以上，须在目标设备同条件复测后判定，不作通用门槛）。
 - [ ] 应用更新或驱动更新后，旧 cache 正确失效并重建。
 - [ ] 不同 GPU 品牌设备加载对应 cache 文件，无跨设备兼容问题。
 - [ ] Cache 文件体积在包体预算内。
@@ -407,6 +411,8 @@ Cache 如何监控？（命中率、新 variant、创建耗时）
 
 <a id="case-render-graph-resource-lifetime"></a>
 ## Case: Render Graph Resource Lifetime
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -603,6 +609,8 @@ Multi-consumer 资源的销毁点由最后一个 consumer 决定，不是第一�
 
 <a id="case-swapchain-dependent-resource-group"></a>
 ## Case: Swapchain Dependent Resource Group
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -806,6 +814,8 @@ Swapchain extent 变化
 
 <a id="case-bindless-migration-judgment"></a>
 ## Case: Bindless Migration Judgment
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -1000,6 +1010,8 @@ Bindless 迁移的判据是"规模 × 覆盖率 × 团队纪律"三者同时满�
 
 <a id="case-rendergraph-adoption-inflection"></a>
 ## Case: RenderGraph Adoption Inflection
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -1133,7 +1145,7 @@ RenderGraph 编译后（aliasing）：
 - [ ] Validation clean（synchronization validation 开启）。
 - [ ] 新增 pass 只声明读写，同步点改动数为 0。
 - [ ] resize / rotation 经 imported 资源自动传播，断裂类缺陷归零。
-- [ ] transient 显存峰值下降 50% 以上（aliasing 生效）。
+- [ ] transient 显存峰值下降达到项目预登记目标（示例口径为 50% 以上，须以目标设备/构建的分配统计复测后判定 aliasing 是否生效）。
 - [ ] RG compile CPU 耗时未进入帧预算 top3。
 - [ ] 声明类错误有静态检查 / 断言兜底。
 
@@ -1201,6 +1213,8 @@ RenderGraph 解决的是"规模化的同步正确性与显存峰值"，规模不
 
 <a id="case-resource-lifetime-split"></a>
 ## Case: Resource Lifetime Split
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -1337,11 +1351,11 @@ mesh / 贴图            常驻        Persistent            （正确，但与 
 
 ### 9. 经验抽象
 
-四类拆分是"多 frame-in-flight + 真实内容规模"的必然结构，但存在不值得拆的下限：
+四类拆分是"多 frame-in-flight + 真实内容规模"下通常需要的结构（前提见下），但存在不值得拆的下限：
 
 ```text
 需要拆分（满足任一即应启动）：
-  frames-in-flight >1（单池串帧 hazard 是必然，不是概率）；
+  frames-in-flight >1 且 per-frame 资源无同步复用（此时单池串帧 hazard 是必然，不是概率；串行 fence 等待或显式 barrier 可合法规避，代价是帧间串行化）；
   transient 中间目标 ≥3 个且显存有压力；
   resize / rotation 是支持场景；
   资源总数 >20。
@@ -1396,6 +1410,8 @@ mesh / 贴图            常驻        Persistent            （正确，但与 
 
 <a id="case-async-compute-backlash"></a>
 ## Case: Async Compute Backlash
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -1593,6 +1609,8 @@ async compute 不是默认优化，是条件优化；收益被物理封顶，成
 <a id="mobile-sdk-framework-contracts"></a>
 <a id="case-mobile-sdk-and-framework-upgrade-contracts"></a>
 ## Case: Mobile SDK and Framework Upgrade Contracts
+> **证据类型：公开资料解读**（基于下文绑定的上游公开变更设计决策案例；无本地构建、设备或 trace 绑定）。上游版本不证明目标工程的实际版本与行为，结论须在目标工程/设备复测后采用。
+
 
 ### 0. Metadata
 
@@ -1662,6 +1680,8 @@ async compute 不是默认优化，是条件优化；收益被物理封顶，成
 <a id="shader-streaming-generation"></a>
 <a id="case-shader-streaming-generation"></a>
 ## Case: 热更新与流式取消迟到污染新场景
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 

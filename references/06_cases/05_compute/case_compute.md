@@ -6,6 +6,8 @@
 
 <a id="case-compute-dispatch-zero"></a>
 ## Case: Compute Dispatch Zero
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -193,6 +195,8 @@ groupCount = ceil(workSize / localSize)
 
 <a id="case-compute-output-overwritten"></a>
 ## Case: Compute Output Overwritten
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -413,6 +417,8 @@ Compute 输出被覆盖的本质是“看起来提交顺序正确，但 GPU 执�
 
 <a id="case-storage-buffer-not-visible"></a>
 ## Case: Storage Buffer Not Visible
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -672,6 +678,8 @@ Storage buffer 的“可见性”分两层：
 
 <a id="case-storage-image-layout-wrong"></a>
 ## Case: Storage Image Layout Wrong
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 

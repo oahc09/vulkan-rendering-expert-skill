@@ -56,7 +56,7 @@ vulkan-rendering-expert-skill/
 
 ## 仓库验证
 
-在仓库根目录运行 `node scripts/check-skill.mjs`。该检查器统计全部源码文件（当前212），不是运行时包白名单。发布200文件预算由 `python scripts/agensi_audit_and_pack.py <repo> --out <outside-output>` 在清洁提交上单独验证；不能把源码统计误作包超限。检查器只依赖 Node.js 内置模块和 Git，包含已跟踪文件及未被忽略的新文件，不读取本地 reports / tests 等被忽略目录，也不写文件。
+在仓库根目录运行 `node scripts/check-skill.mjs`。该检查器统计全部 Git 可见源码文件（数量以检查器输出为准），不是运行时包白名单；`--max-files` 同样数源码全树，不得用 `--max-files 200` 判包预算。发布200文件预算由 `python scripts/agensi_audit_and_pack.py <repo> --out <outside-output>` 在清洁提交上单独验证；不能把源码统计误作包超限。检查器只依赖 Node.js 内置模块和 Git，包含已跟踪文件及未被忽略的新文件，不读取本地 reports / tests 等被忽略目录，也不写文件。
 
 它检查 UTF-8、代码围栏、普通 Markdown 本地文件链接、SKILL 入口路径和模块文件数；不代替完整 YAML schema 校验、Markdown 锚点检查、官方 API 核对、模型行为评估或 Vulkan 运行验收。行为评估的输入与判据见 [integration_test_plan.md](integration_test_plan.md)，执行证据见 [behavior_evaluation.md](behavior_evaluation.md)。
 
@@ -103,3 +103,12 @@ vulkan-rendering-expert-skill/
 ## v1.0.21 工程接入与持续回归开发候选
 
 从[项目诊断路由](task_routing_rules.md#route-project)进入档案复用、运行事件和变更重验。开发状态、实际日志和精确配对清单由 Tests 仓维护。旧 v1.0.20 固定候选与回执保留原身份。准备新候选时核对两仓实际 SHA、tree、首尾洁净状态和回执实际执行模式。原 36 项、12 题、真实设备、宿主和四项验收沿用原口径，开发候选未封板。
+
+<a id="v22-current-candidate"></a>
+## v1.0.22 R2 最终整改开发候选
+
+本候选范围为收敛整改，不新增功能模块：测量证据判据（GPU timestamp 须与对应 host 外包窗口做合理性校验、合法回绕保留）、案例证据类型标注、入口与版本口径统一，以及既有知识的绝对化表述限定。八模块、19 条硬规则、模型路由与触发条件、R1–R5 渐进检索、G1–G6 验证机制和旧版本兼容分支（上文 v20/v21 候选段与锚点）全部保留；运行时包仍为白名单 200 文件满额，不新增 references 文件。
+
+发布门槛尚未满足，状态保持 `candidate-blocked`，不得宣称正式发布：物理 Android 真机验证（呈现、持续运行与热状态）未执行，Live 专家行为验收（真实宿主触发、路由与读取轨迹）未执行，实验原始证据的可移交归档与独立复核入口未关闭。软件 Vulkan、Mock ICD、模拟器或桌面实验结果不扩大为物理 GPU 或 Android 真机结论。
+
+任务逐项结算、验证矩阵与证据索引由配对的 Tests 仓库（`oahc09/vulkan-rendering-expert-skill-tests`）维护，本包内不复制其结算文档；核对时以该仓库对应版本的结算文档与两仓精确 SHA 配对回执为准，旧配对 PASS 不证明本候选通过。

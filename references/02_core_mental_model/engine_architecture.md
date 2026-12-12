@@ -171,7 +171,7 @@ frames-in-flight 数量变化
 
 ### 职责
 
-一句话定位：资源的创建 / 复用 / 销毁，以及把所有资源划入四类生命周期分组（判据见 D6）。它解决的问题：不同生命周期的资源需要完全不同的管理策略，混在单一全局池里必然出现串帧 hazard 或显存峰值失控。[ENGINE]
+一句话定位：资源的创建 / 复用 / 销毁，以及把所有资源划入四类生命周期分组（判据见 D6）。它解决的问题：不同生命周期的资源需要完全不同的管理策略，混在单一全局池里，在frames-in-flight >1 且 per-frame 资源无同步复用（同一资源被相邻在途帧无 fence/barrier 保护地覆盖）时串帧 hazard 必然出现；串行 fence 等待或显式 barrier 是合法替代，代价是帧间串行化、吞吐下降，或显存峰值失控。[ENGINE]
 
 四类生命周期分组：[ENGINE]
 
@@ -615,7 +615,7 @@ Vulkan Mapping：A → 手写 `vkCmdPipelineBarrier2` + 显式创建 / 销毁；
 | 六要素 | A：单一全局资源池 | B：四类生命周期分组 |
 |---|---|---|
 | 适用条件 | demo / 原型；资源总数 <20 且单 frame-in-flight | 任何多 frame-in-flight 渲染器；多分辨率 / 多平台目标 |
-| 不适用条件 | frames-in-flight >1（串帧 hazard 必然出现） | 无整体失效场景，只有归类错误（代价见下表信号列） |
+| 不适用条件 | frames-in-flight >1 且 per-frame 资源无同步复用（同一资源被相邻在途帧无 fence/barrier 保护地覆盖）时串帧 hazard 必然出现；串行 fence 等待或显式 barrier 是合法替代，代价是帧间串行化、吞吐下降 | 无整体失效场景，只有归类错误（代价见下表信号列） |
 | 收益 | 实现最快 | 每类资源获得针对性策略：ring 复用 / alias / 成组重建 |
 | 复杂度 | 低 | 注册与归类纪律；错分类需要静态检查兜底 |
 | 性能风险 | per-frame 与 persistent 混用 → SYNC-HAZARD；显存峰值 = 全部资源之和 | 归类错误按类别付出不同代价；移动端 swapchain-dependent 与 transient 未拆分时显存峰值放大 [ANDROID] |

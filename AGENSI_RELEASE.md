@@ -1,6 +1,8 @@
 # Agensi 免费上架准备与人工验收
 
 本文件是发布维护者清单，不是 Agent 运行时附件，也不是上架成功证明。
+
+> **版本口径（2026-12-12）**：当前候选为 v1.0.22 开发候选，状态 `candidate-blocked`（真机、Live 与证据移交门槛未满足），**未发布、未上架**。下文表单与打包示例已更新到 1.0.22 候选口径；文中 v1.0.10–v1.0.16 段落为历史候选记录，保留原身份，不得当作当前版本依据。实际发布前须重新核对候选提交、`SKILL.md` 的 `metadata.version` 与平台限制。
 保留 MIT、免费分发和原知识库；不为单个平台修改通用 `SKILL.md` frontmatter。
 
 ## 宿主配置边界
@@ -25,7 +27,7 @@ v1.0.10 保留其与 v1.0.9 一致的最小启动契约，未改其他宿主配�
 | 字段 | 手填建议 |
 | --- | --- |
 | Title | Vulkan Rendering Expert Skill |
-| version | 1.0.16（必须与本次候选 `metadata.version` 相同） |
+| version | 1.0.22（开发候选 `candidate-blocked`，未发布；发布时必须与当次候选 `metadata.version` 相同） |
 | summary | Engineering-focused Vulkan guidance for rendering architecture, debugging, synchronization, Android integration, performance optimization, and source-level verification. |
 | tags | vulkan, rendering, android, graphics-engine, debugging, performance, synchronization |
 | use_cases | Diagnose black screens and validation errors; reason about synchronization and resource lifetimes; investigate Android surface/swapchain issues; assess performance bottlenecks; compare rendering architecture options. |
@@ -80,7 +82,7 @@ git status --short
 git rev-parse HEAD
 # 输出目录须已存在、位于 checkout 外；文件名不得已存在。
 python scripts/agensi_audit_and_pack.py . \
-  --out /absolute/path/outside-checkout/vulkan-rendering-expert-skill-1.0.16-agensi-free.zip
+  --out /absolute/path/outside-checkout/vulkan-rendering-expert-skill-1.0.22-candidate-agensi-free.zip
 ```
 
 把示例输出路径替换为自己的仓库外目录。保留 JSON 报告用于关联 commit、包内容和 SHA-256；
