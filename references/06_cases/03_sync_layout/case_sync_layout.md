@@ -6,6 +6,8 @@
 
 <a id="case-command-buffer-reset-while-in-flight"></a>
 ## Case: Command Buffer Reset While In Flight
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -194,6 +196,8 @@ command buffer 已结束录制
 
 <a id="case-compute-to-fragment-missing-barrier"></a>
 ## Case: Compute To Fragment Missing Barrier
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -386,6 +390,8 @@ queue ownership，如跨 queue
 
 <a id="case-frame-resource-overwrite-causes-flickering"></a>
 ## Case: Frame Resource Overwrite Causes Flickering
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -554,6 +560,8 @@ Vulkan 中“CPU 写完”不等于“GPU 已经读完”。
 
 <a id="case-transfer-to-shader-missing-transition"></a>
 ## Case: Transfer To Shader Missing Transition
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -768,6 +776,8 @@ Layout transition 不是“可选优化”，而是 image 跨用途使用的必�
 <a id="android-media-early-return"></a>
 <a id="case-android-media-frame-returned-before-all-consumers-complete"></a>
 ## Case: Android Media Frame Returned Before All Consumers Complete
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -850,6 +860,8 @@ AHB refcount 保持 allocation，不授予无限帧读取权。完成计数必�
 <a id="gpu-command-count-visibility"></a>
 <a id="case-gpu-command-count-visibility"></a>
 ## Case: GPU命令正确但独立count未同步
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 

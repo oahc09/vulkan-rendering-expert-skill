@@ -6,9 +6,13 @@
 
 这是一个 Vulkan 渲染工程专家技能包。它不是 Vulkan 入门教程，而是为真实渲染工程任务准备的运行时知识库：用于在处理 Vulkan 设计、实现、调试、优化和验证问题时，按工程链路组织判断、引用规则、API 细节、调试路径和回归验证。
 
-## v1.0.21 开发候选
+## v1.0.22 开发候选
 
-本版推进项目档案复用、运行事件关联和定向重验，状态为 `candidate-blocked`。见[开发候选入口](references/07_integration_pack/README.md#v21-current-candidate)。
+本版为 v1.0.22 R2 最终整改的开发候选，状态为 `candidate-blocked`：知识一致性、测量证据判据与案例证据标注已收敛，但发布门槛尚未满足——物理 Android 真机验证、Live 专家行为验收与可移交证据归档仍未关闭，不得宣称正式发布。见[开发候选入口](references/07_integration_pack/README.md#v22-current-candidate)；任务结算与证据状态在配对 Tests 仓库维护。
+
+## v1.0.21 历史开发候选
+
+该版推进项目档案复用、运行事件关联和定向重验，状态为 `candidate-blocked`，其固定候选与回执保留原身份。见[历史候选入口](references/07_integration_pack/README.md#v21-current-candidate)。
 
 ## v1.0.20 固定候选
 
@@ -48,7 +52,7 @@
 | `03_api_manual` | API 卡片、生命周期索引、错误索引和 Vulkan API 细节 |
 | `04_debug_playbooks` | 黑屏、闪烁、崩溃、Validation Error、同步和性能排查手册 |
 | `05_workflows` | Renderer、Pass、Compute、Android 集成、资源管理和优化工作流 |
-| `06_cases` | 真实工程案例、误判复盘、根因、修复和经验抽象 |
+| `06_cases` | 工程案例（复盘与设计示例，证据范围见正文）、误判分析、根因、修复和经验抽象 |
 | `07_integration_pack` | 模块依赖、任务路由、检索策略和 token 使用规则 |
 
 ## 核心能力

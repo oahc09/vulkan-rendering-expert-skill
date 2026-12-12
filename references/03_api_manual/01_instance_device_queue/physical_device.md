@@ -259,7 +259,7 @@ vkCreateInstance
 
 ### GPU 侧
 
-- 物理设备选择直接决定 GPU 性能上限；笔记本 dual GPU 系统应优先选择 `DISCRETE_GPU`，但需考虑功耗与 present 路径。[ENGINE]
+- 物理设备选择影响 GPU 性能上限与功耗/present 路径；笔记本 dual GPU 系统中 `DISCRETE_GPU` 通常上限更高，但须结合功耗、present 路径与目标负载实测选择，不作无条件优先。[ENGINE]
 - `deviceType == INTEGRATED_GPU` 通常意味着 unified memory，CPU-GPU 数据传输更便宜，可调整上传策略。[ENGINE]
 
 ### 移动端

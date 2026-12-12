@@ -12,6 +12,7 @@ let maxFiles;
 if (args.length) {
   if (args.length !== 2 || args[0] !== '--max-files' || !/^[1-9]\d*$/.test(args[1])) {
     console.error('Usage: node scripts/check-skill.mjs [--max-files N]');
+    console.error('Note: --max-files counts all Git-visible source files, not the runtime package. The 200-file package budget is the whitelist (SKILL.md + LICENSE + README_EN.md + references/**); verify it with scripts/check_r2_navigation.py or the packager, not --max-files 200.');
     process.exit(2);
   }
   maxFiles = Number(args[1]);
@@ -105,7 +106,7 @@ for (const [, module, expected] of modules) {
   if (actual !== Number(expected)) errors.push(`MODULE_SUMMARY: ${module}: expected ${expected}, found ${actual}`);
   if (!documents.has(`references/${module}/README.md`)) errors.push(`${module}: missing README.md`);
 }
-if (maxFiles && files.length > maxFiles) errors.push(`File budget: ${files.length} > ${maxFiles}`);
+if (maxFiles && files.length > maxFiles) errors.push(`File budget (Git-visible source tree, not the whitelist runtime package): ${files.length} > ${maxFiles}`);
 
 // Identity of evaluated knowledge, not a claim of API correctness or model behavior.
 // Exclude this execution record to avoid a self-referential hash.
@@ -121,7 +122,7 @@ console.log(JSON.stringify({
   status: errors.length ? 'FAIL' : 'PASS', revision,
   files: files.length, markdownFiles: documents.size, localLinks, entryRoutes: routes.size,
   sourceSha256: fingerprint.digest('hex'), fingerprintFiles: sourceFiles.length,
-  scope: 'Git-visible files, UTF-8, fences, inline local file links, entry routes, module counts; no YAML schema, anchor, remote URL, Vulkan runtime, or model behavior validation',
+  scope: 'Git-visible files (source tree, not the whitelist runtime package; package budget via check_r2_navigation.py/packager), UTF-8, fences, inline local file links, entry routes, module counts; no YAML schema, anchor, remote URL, Vulkan runtime, or model behavior validation',
   errors,
 }, null, 2));
 process.exitCode = errors.length ? 1 : 0;

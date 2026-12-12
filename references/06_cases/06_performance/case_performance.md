@@ -6,6 +6,8 @@
 
 <a id="case-barrier-overuse-gpu-stall"></a>
 ## Case: Barrier Overuse GPU Stall
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -194,6 +196,8 @@ Barrier 不是越多越好。每多一个 barrier，都是在 GPU pipeline 上�
 
 <a id="case-descriptor-update-cpu-overhead"></a>
 ## Case: Descriptor Update CPU Overhead
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -392,6 +396,8 @@ Per-frame 变化的贴图：使用 texture array 或 bindless。
 
 <a id="case-fullscreen-pass-bandwidth-high"></a>
 ## Case: Fullscreen Pass Bandwidth High
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -584,6 +590,8 @@ pass 数量
 
 <a id="case-mobile-tile-resolve-high"></a>
 ## Case: Mobile Tile Resolve High
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 证据范围为设计示例。对照同像素输入与输出，确认实际采用的 attachment 路径和采集窗口。缺少可关联的外部流量计数时只报告已测时间；目标设备的物理流量、热稳态和显示需要独立证据。
 
@@ -782,6 +790,8 @@ MSAA resolve 是否发生在 tile 内？
 
 <a id="case-pipeline-creation-stutter"></a>
 ## Case: Pipeline Creation Stutter
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -978,6 +988,8 @@ Pipeline cache：必须持久化、随包发布、版本化失效。
 <a id="gpu-driven-fair-baseline"></a>
 <a id="case-gpu-driven-fair-baseline"></a>
 ## Case: GPU-driven变慢不等于实现无价值
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 

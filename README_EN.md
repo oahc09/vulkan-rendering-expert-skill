@@ -6,9 +6,13 @@ English | [中文](https://github.com/oahc09/vulkan-rendering-expert-skill/blob/
 
 This is a Vulkan rendering engineering expert skill package. It is not a Vulkan beginner tutorial, but a runtime knowledge base prepared for real rendering engineering tasks: when handling Vulkan design, implementation, debugging, optimization, and verification problems, it organizes judgments, citation rules, API details, debugging paths, and regression verification along engineering pipelines.
 
-## v1.0.21 development candidate
+## v1.0.22 development candidate
 
-This version develops project profile reuse, runtime event association, and targeted revalidation. Its status is `candidate-blocked`. See the [development candidate entry](references/07_integration_pack/README.md#v21-current-candidate).
+This is the development candidate for the v1.0.22 R2 final remediation. Its status is `candidate-blocked`: knowledge consistency, measurement-evidence criteria, and case evidence labelling have converged, but the release gates are not yet met — physical Android device verification, Live expert-behavior acceptance, and transferable evidence archives remain open, so this must not be claimed as a formal release. See the [development candidate entry](references/07_integration_pack/README.md#v22-current-candidate); task settlement and evidence status are maintained in the paired Tests repository.
+
+## v1.0.21 historical development candidate
+
+That version developed project profile reuse, runtime event association, and targeted revalidation. Its status is `candidate-blocked`, and its pinned candidate and receipts keep their original identity. See the [historical candidate entry](references/07_integration_pack/README.md#v21-current-candidate).
 
 ## v1.0.20 pinned candidate
 
@@ -44,7 +48,7 @@ This first tranche reconciles acquire/submit, ordinary descriptor updates and co
 | `03_api_manual` | API cards, lifecycle index, error index, and Vulkan API details |
 | `04_debug_playbooks` | Playbooks for black screens, flickering, crashes, Validation Errors, synchronization, and performance |
 | `05_workflows` | Renderer, Pass, Compute, Android integration, resource management, and optimization workflows |
-| `06_cases` | Real engineering cases, misdiagnosis retrospectives, root causes, fixes, and distilled lessons |
+| `06_cases` | Engineering cases (retrospectives and design examples; see each case for its evidence scope), misdiagnosis analysis, root causes, fixes, and distilled lessons |
 | `07_integration_pack` | Module dependencies, task routing, retrieval policy, and token usage rules |
 
 ## Core Capabilities
@@ -155,7 +159,7 @@ See [conditional topic routing](references/07_integration_pack/task_routing_rule
 
 Additive C1 fixed-tick/input/shared-world, C2 lightweight XPBD rope/regular-cloth, C3 bounded heightfield/one-way particle-event, and C4 kernel/synchronization/snapshot-retirement/mobile-budget contracts are available through the [existing workflow index](references/05_workflows/workflow_index.md). Eight modules, 197 knowledge files and the minimal startup remain unchanged; no runtime paths are added.
 
-The candidate entry version is **1.0.16**. Skill v1.0.15 was merged in PR #11; publication of its paired test evidence remains pending. Transparent water/glass integration and sustained mobile acceptance remain unverified. This is candidate content, not a completed release. Documentation, host numerics, Shader compilation, Vulkan execution, Live/host behavior and sustained Android quality require separate evidence in the paired tests repository.
+That increment's candidate entry version was **1.0.16** (historical; the current development candidate is v1.0.22, `candidate-blocked`). Skill v1.0.15 was merged in PR #11; publication of its paired test evidence remains pending. Transparent water/glass integration and sustained mobile acceptance remain unverified. This is candidate content, not a completed release. Documentation, host numerics, Shader compilation, Vulkan execution, Live/host behavior and sustained Android quality require separate evidence in the paired tests repository.
 
 Change record (2026-11-07): extend eight existing authority anchors and short navigation; correct directly conflicting legacy advice on cross-workgroup barriers, atomic capability, Surface-independent compute and sampled-image layouts in place. No hard rules are moved. This candidate is not automatically merged or published.
 

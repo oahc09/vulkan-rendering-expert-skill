@@ -174,7 +174,7 @@ Pipeline 状态：
 - rotation / resize 改变 extent 后，触发 `VK_ERROR_OUT_OF_DATE_KHR` 或 `VK_SUBOPTIMAL_KHR`，必须重建 swapchain 与尺寸相关 offscreen image / framebuffer [ANDROID]。
 - `extent.width == 0 || extent.height == 0` 时暂停渲染循环，不创建 0 尺寸 image（`vkCreateImage` 会失败）[ANDROID]。
 - pause / resume 期间释放 swapchain 相关 offscreen image；resume 后按新 surface 重建。
-- 移动端 transient attachment + LAZILY_ALLOCATED 是降低 MSAA 带宽的关键，但部分 Mali 驱动对 LAZY 分配行为有差异，需 AGI 验证实际内存占用 [ANDROID]。
+- 移动端 transient attachment + LAZILY_ALLOCATED 是降低 MSAA 带宽的候选手段，实际收益取决于 GPU 架构、驱动与负载；部分 Mali 驱动对 LAZY 分配行为有差异，需 AGI 验证实际内存占用与带宽 [ANDROID]。
 - AGI / logcat 验证：检查 image format、extent、usage、sample count、framebuffer 创建参数。
 
 ---

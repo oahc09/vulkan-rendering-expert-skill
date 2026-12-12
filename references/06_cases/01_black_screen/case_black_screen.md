@@ -6,6 +6,8 @@
 
 <a id="case-black-screen-caused-by-depth-test-or-cull-mode"></a>
 ## Case: Black Screen Caused by Depth Test or Cull Mode
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -192,6 +194,8 @@ depth clear value  vs  compare op
 
 <a id="case-black-screen-caused-by-missing-image-layout-transition"></a>
 ## Case: Black Screen Caused by Missing Image Layout Transition
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 证据范围为设计示例。先检查 producer 到 consumer 的真实访问（例如颜色附件写入后采样），再分别核对 layout、可见性和 queue ownership。Dynamic Rendering 在作用域外显式建立依赖，只有满足 local read 的能力、映射和作用域约束时才在实例内读取。用对应版本的 Sync Validation 和目标像素读回复核。
 
@@ -387,6 +391,8 @@ barrier subresource range
 
 <a id="case-black-screen-caused-by-missing-queue-submit"></a>
 ## Case: Black Screen Caused by Missing Queue Submit
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -570,6 +576,8 @@ acquire image
 
 <a id="case-black-screen-caused-by-wrong-viewport-or-scissor"></a>
 ## Case: Black Screen Caused by Wrong Viewport or Scissor
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 ### 0. Metadata
 
@@ -754,6 +762,8 @@ resize 后是否更新
 <a id="android-alpha-color-case"></a>
 <a id="case-transparent-edge-darkening"></a>
 ## Case: Transparent Edge Darkening（设计诊断案例，非真机结果）
+> **证据类型：设计示例**（合成场景；无固定设备、构建或原始 trace 与本案例绑定，文中量化叙事为合成示例数值）。结论须在目标设备同条件复测后采用，不作真实事故或实测证据。
+
 
 半透明红边不是“黑屏=曝光不足”：输入线性RGB=(1,0,0), alpha=0.5，premultiplied存储为(0.5,0,0)。若shader再乘alpha变为(0.25,0,0)，在黑背景source-over只剩一半预期红值。先固定输入/工作/输出空间，复核是否重复premultiply、blend factors、supportedCompositeAlpha与宿主实际透明链，再查编码/颜色元数据。不能用OPAQUE或加曝光掩盖根因。
 
